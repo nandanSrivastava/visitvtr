@@ -14,7 +14,9 @@ export type IconName =
   | "road"
   | "air"
   | "border"
-  | "copy";
+  | "copy"
+  | "pause"
+  | "play";
 
 // One authored set on a 24px grid, 1.75 stroke, round caps. WhatsApp uses its real mark.
 const paths: Record<Exclude<IconName, "whatsapp">, React.ReactNode> = {
@@ -25,6 +27,8 @@ const paths: Record<Exclude<IconName, "whatsapp">, React.ReactNode> = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
   chevron: <path d="m6 9 6 6 6-6" />,
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+  pause: <path d="M9 6v12M15 6v12" />,
+  play: <path d="M8 5.5v13l10.5-6.5Z" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,

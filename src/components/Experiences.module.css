@@ -138,21 +138,29 @@
   }
 }
 
-/* Phones: a horizontal rail that snaps card by card, with the next card peeking in. */
+/* Rail controls exist only on phones. */
+.controls {
+  display: none;
+}
+
+/* Phones: a horizontal rail that snaps card by card. The gap equals the page margin, so a
+   snapped card leaves no sliver of the one before it; only the next card peeks in. */
 @media (max-width: 640px) {
   .grid[role="list"] {
+    position: relative;
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 84%;
-    gap: var(--space-4);
+    gap: var(--gutter);
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
-    padding-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   .grid::-webkit-scrollbar {
@@ -161,5 +169,71 @@
 
   .card {
     scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Each dot is a 24px tap target; the visible mark is drawn inside it. */
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .dot::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: var(--radius-pill);
+    background: var(--mist-400);
+    transition:
+      width 320ms var(--ease-out),
+      background-color 320ms var(--ease-out);
+  }
+
+  .dot[aria-current="true"]::before {
+    width: 20px;
+    background: var(--sal-900);
+  }
+
+  .play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--mist-200);
+    border-radius: 50%;
+    background: var(--mist-50);
+    color: var(--sal-900);
+    cursor: pointer;
+  }
+
+  .play:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .dot::before {
+    transition: none;
   }
 }

@@ -11,7 +11,6 @@ Hotel names and their published rates are in `src/content/stays-data.ts`. The si
 Before launch, fill in every `TODO` in that file. `bun run build` lists the ones still left:
 
 - Domain and Instagram URL (the Instagram link stays hidden until it's set)
-- Grievance officer name and email (required by consumer law)
 - Prices for experiences (leave as `null` to show "Price on request")
 - Hotel rates in `stays-data.ts`: confirm each with the hotel before launch
 - `facts.lastVerified`: change it only after re-checking the official VTR site, and do that every month

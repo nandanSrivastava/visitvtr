@@ -115,3 +115,33 @@
     gap: var(--space-6);
   }
 }
+
+/* Phones: everything centred, with the contact buttons stacked at one width. */
+@media (max-width: 640px) {
+  .footer {
+    text-align: center;
+  }
+
+  .brand {
+    justify-content: center;
+  }
+
+  .tag,
+  .disclaimer {
+    margin-inline: auto;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact :global(.btn) {
+    justify-content: center;
+    width: min(100%, 280px);
+  }
+
+  .links {
+    justify-items: center;
+  }
+}

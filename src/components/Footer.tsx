@@ -15,7 +15,7 @@ export function Footer() {
               <BrandMark />
               {site.name}
             </p>
-            <p className={styles.tag}>A local travel desk for Valmiki Nagar and the Valmiki Tiger Reserve.</p>
+            <p className={styles.tag}>A local travel desk for the Valmiki Tiger Reserve.</p>
             <div className={styles.contact}>
               <a className="btn" href={waLink(helloMessage)} target="_blank" rel="noopener noreferrer">
                 <Icon name="whatsapp" />
@@ -42,11 +42,6 @@ export function Footer() {
                   </a>
                 </p>
               ))}
-              <p>
-                <a className="link" href={`mailto:${site.grievance.email}`}>
-                  {site.grievance.email}
-                </a>
-              </p>
               <p className={styles.small}>We acknowledge every complaint within 48 hours.</p>
             </div>
             <div>

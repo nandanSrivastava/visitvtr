@@ -43,8 +43,14 @@ export default function Terms() {
       </p>
       <h2>Complaints</h2>
       <p>
-        Contact our grievance officer, {site.grievance.name}, on {site.grievance.phones.map((p) => p.display).join(" or ")} or at{" "}
-        <a href={`mailto:${site.grievance.email}`}>{site.grievance.email}</a>. We acknowledge every complaint within 48 hours and
+        Call our grievance officer, {site.grievance.name}, on{" "}
+        {site.grievance.phones.map((p, i) => (
+          <span key={p.dial}>
+            {i > 0 ? " or " : ""}
+            <a href={`tel:${p.dial}`}>{p.display}</a>
+          </span>
+        ))}
+        , or message us on WhatsApp. We acknowledge every complaint within 48 hours and
         aim to resolve it within a month.
       </p>
     </LegalPage>
