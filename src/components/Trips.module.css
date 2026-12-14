@@ -403,3 +403,11 @@
     text-align: center;
   }
 }
+
+/* Phones: the tab intro is centred; the trip list stays left-aligned beside its open buttons. */
+@media (max-width: 640px) {
+  .short {
+    margin-inline: auto;
+    text-align: center;
+  }
+}

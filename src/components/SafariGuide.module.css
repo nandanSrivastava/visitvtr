@@ -111,3 +111,27 @@
     gap: var(--space-7);
   }
 }
+
+/* Phones: centred, each step's number sits above its text. */
+@media (max-width: 640px) {
+  .steps {
+    text-align: center;
+  }
+
+  .steps li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-3);
+  }
+
+  .figure figcaption,
+  .verified {
+    text-align: center;
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    text-align: center;
+  }
+}

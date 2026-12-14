@@ -115,3 +115,31 @@
     gap: var(--space-3);
   }
 }
+
+/* Phones: the help button and house rules are centred. */
+@media (max-width: 640px) {
+  .foot {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .note {
+    flex: none;
+  }
+}
+
+/* Narrow phones, where each room type is stacked: centred, price and Book side by side below. */
+@media (max-width: 440px) {
+  .row {
+    text-align: center;
+  }
+
+  .text {
+    margin-inline: auto;
+  }
+
+  .side {
+    justify-content: center;
+    gap: var(--space-5);
+  }
+}

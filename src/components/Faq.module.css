@@ -95,3 +95,11 @@
     gap: var(--space-6);
   }
 }
+
+/* Phones: the intro and its button are centred; the questions stay left-aligned. */
+@media (max-width: 640px) {
+  .intro {
+    justify-items: center;
+    text-align: center;
+  }
+}

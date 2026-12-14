@@ -237,3 +237,19 @@
     transition: none;
   }
 }
+
+/* Phones: card text centred under the photo. */
+@media (max-width: 640px) {
+  .body {
+    align-items: center;
+    text-align: center;
+  }
+
+  .caption {
+    text-align: center;
+  }
+
+  .link {
+    align-self: center;
+  }
+}

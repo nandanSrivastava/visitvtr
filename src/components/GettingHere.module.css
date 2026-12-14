@@ -62,3 +62,21 @@
     gap: var(--space-6);
   }
 }
+
+/* Phones: centred, each icon above its text. */
+@media (max-width: 640px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-3);
+    text-align: center;
+  }
+
+  .text {
+    margin-inline: auto;
+  }
+
+  .figure figcaption {
+    text-align: center;
+  }
+}

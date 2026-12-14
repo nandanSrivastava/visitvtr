@@ -242,6 +242,17 @@ button {
   color: var(--mist-400);
 }
 
+/* Phones: section headings and intros are centred, as the owner asked. Components centre the
+   rest of each section where it reads well, and keep forms, lists and accordions left-aligned. */
+@media (max-width: 640px) {
+  .section-title,
+  .section-lede {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
 /* Lining, proportional figures: tabular ones give the comma a full digit's width in this face. */
 .figures {
   font-variant-numeric: lining-nums proportional-nums;
