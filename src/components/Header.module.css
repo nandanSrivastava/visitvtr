@@ -27,15 +27,15 @@
   height: 100%;
 }
 
-/* Wordmark: bold grotesque capitals with wide tracking (the display serif has only one weight). */
+/* Wordmark: heavy soft-serif capitals (Fraunces), echoing the "VTR" lettering on the logo badge. */
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-body);
-  font-size: 1.1rem;
-  font-weight: 750;
-  letter-spacing: 0.16em;
+  font-family: var(--font-brand);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
   line-height: 1;
   text-transform: uppercase;
   text-decoration: none;

@@ -378,9 +378,10 @@ summary::-webkit-details-marker {
   }
 }
 
-/* next/font sets --font-caslon and --font-schibsted on this wrapper, so the stacks must resolve here. */
+/* next/font sets --font-caslon, --font-schibsted and --font-fraunces on this wrapper, so the stacks must resolve here. */
 .app {
   --font-display: var(--font-caslon), "Iowan Old Style", Georgia, serif;
+  --font-brand: var(--font-fraunces), Georgia, serif;
   --font-body: var(--font-schibsted), "Segoe UI", system-ui, sans-serif;
   font-family: var(--font-body);
 }
