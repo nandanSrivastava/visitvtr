@@ -1,21 +1,86 @@
-.bar {
+/* Phones: a floating dark-glass dock with a gold WhatsApp pill and a slim call button. */
+.dock {
   position: fixed;
-  inset: auto 0 0 0;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 12px;
   z-index: 40;
   display: none;
-  gap: var(--space-2);
-  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
-  background: rgb(242 243 239 / 0.97);
-  box-shadow: 0 -1px 0 var(--mist-200), 0 -12px 28px -20px rgb(19 30 25 / 0.5);
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: var(--radius-pill);
+  background: rgb(14 22 18 / 0.74);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 18px 40px -16px rgb(8 14 11 / 0.6),
+    0 4px 12px -6px rgb(8 14 11 / 0.35);
+  transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+  opacity: 0;
+  transition:
+    transform 480ms var(--ease-out),
+    opacity 320ms var(--ease-out);
 }
 
-.primary {
+.dock[data-show] {
+  transform: none;
+  opacity: 1;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dock {
+    background: rgb(14 22 18 / 0.96);
+  }
+}
+
+.wa,
+.call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--t-press) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out);
+}
+
+.wa:active,
+.call:active {
+  transform: scale(0.97);
+}
+
+/* Gold with a soft top light, like polished brass. */
+.wa {
   flex: 1 1 auto;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%),
+    linear-gradient(180deg, var(--sikki-300), var(--sikki-400));
+  color: var(--sal-950);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -1px 0 rgb(120 92 40 / 0.25);
 }
 
-.secondary {
+.call {
   flex: 0 0 auto;
-  min-width: 112px;
+  min-width: 104px;
+  padding: 0 20px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--mist-50);
+}
+
+.call:active {
+  background: rgb(255 255 255 / 0.1);
 }
 
 .float {
@@ -48,7 +113,7 @@
 }
 
 @media (max-width: 760px) {
-  .bar {
+  .dock {
     display: flex;
   }
 
@@ -58,10 +123,16 @@
 }
 
 /* Phones held sideways: the screen is too short for a fixed bar. The header keeps its WhatsApp
-   button, and the menu has both phone numbers. */
+   button, and the menu has every phone number. */
 @media (max-height: 500px) and (max-width: 960px) {
-  .bar,
+  .dock,
   .float {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock {
+    transition: none;
   }
 }

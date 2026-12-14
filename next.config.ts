@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   // Don't write AGENTS.md (AI-assistant notes) into the project, and don't check npm for
   // upgrades during builds: the site needs neither, and builds stay offline.
   agentRules: false,
+  // Hide the "N" badge Next.js shows in the corner during `bun run dev` (never on the live site).
+  devIndicators: false,
   experimental: { agentUpgrade: false },
 };
 

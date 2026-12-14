@@ -35,7 +35,6 @@ export function Hero() {
             Book a jungle safari
           </a>
         </div>
-        <p className={styles.note}>Replies within 15 minutes, 7am to 10pm.</p>
       </div>
 
       {hero.photo ? (
