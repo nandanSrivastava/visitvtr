@@ -7,8 +7,6 @@
  * `facts.lastVerified` each time you check.
  */
 
-export type SeasonStatus = "open" | "closing-soon" | "closed";
-
 export type Experience = {
   id: string;
   name: string;
@@ -385,14 +383,6 @@ export const place = {
   title: "Sal forest, a big river and the first hills of the Himalaya.",
   lede: "Valmiki Nagar sits where Bihar meets Nepal: the tiger reserve on one side, the Gandak on the other, and Tharu villages in between.",
   photos: [photos.daruabariLake, photos.ropeBridge, photos.barrage, photos.tharuhat, photos.gandakRiver] as Photo[],
-};
-
-export const season = {
-  status: "open" as SeasonStatus,
-  message:
-    "Open for the 2026–27 season. Last New Year, rooms were full until 5 Jan, so book early.",
-  // Shown when status is "closed", e.g. "1 October 2027".
-  reopens: "",
 };
 
 export const facts = {
@@ -1056,7 +1046,7 @@ export const interests = [
 export const faqs = [
   {
     q: "When is the reserve open?",
-    a: "Tourist activity usually stops from late June for about three months, for the monsoon and wildlife breeding. Reopening can slip after heavy rain: in 2025 it moved back by at least 20 days. The banner at the top of this page always shows the current status.",
+    a: "Tourist activity usually stops from late June for about three months, for the monsoon and wildlife breeding. Reopening can slip after heavy rain: in 2025 it moved back by at least 20 days. Message us before you book and we’ll confirm it’s open for your dates.",
   },
   {
     q: "Can I drink alcohol at my stay?",

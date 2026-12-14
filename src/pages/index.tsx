@@ -7,7 +7,6 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Place } from "@/components/Place";
 import { SafariGuide } from "@/components/SafariGuide";
-import { SeasonBanner } from "@/components/SeasonBanner";
 import { Seo } from "@/components/Seo";
 import { Stays } from "@/components/Stays";
 import { TripPlanner } from "@/components/TripPlanner";
@@ -31,7 +30,6 @@ export default function Home({ ranges }: Props) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SeasonBanner />
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
