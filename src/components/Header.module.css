@@ -397,30 +397,12 @@
   overflow: hidden;
 }
 
-/* Colours taken from the logo badge. The pale edge echoes its outer ring and keeps the mark clear on the photo. */
+/* The round tiger mark from the logo, with a cream ring like the badge's own border. */
 .mark {
   flex: none;
-  width: 50px;
-  height: 40px;
-}
-
-.markEdge {
-  fill: #f4f0e4;
-}
-
-.markForest {
-  fill: #174629;
-}
-
-.markSky {
-  fill: #f4a93b;
-}
-
-.markSun {
-  fill: #fde09a;
-}
-
-.markRiver {
-  fill: none;
-  stroke: #afcebc;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #f4f0e4;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.28);
 }
