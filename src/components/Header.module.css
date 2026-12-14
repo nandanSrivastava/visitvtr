@@ -136,87 +136,257 @@
   }
 }
 
-/* Mobile menu sheet: native <dialog> gives focus trapping and Esc for free. */
+/* Mobile menu: a full-screen frosted-glass panel over the page. Native <dialog> gives focus
+   trapping and Esc; the page behind stays visible, blurred and tinted. */
 .sheet {
   position: fixed;
-  inset: 0 0 0 auto;
-  width: min(420px, 100%);
-  max-width: 100%;
+  inset: 0;
+  width: 100%;
+  max-width: none;
   height: 100dvh;
-  max-height: 100dvh;
+  max-height: none;
   margin: 0;
-  padding: calc(env(safe-area-inset-top) + 12px) var(--gutter) calc(env(safe-area-inset-bottom) + 24px);
+  padding: 0;
   border: 0;
-  background: var(--mist-50);
+  background: rgb(242 243 239 / 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
   color: var(--ink);
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: var(--shadow-2);
 }
 
-.sheet[open] {
-  display: flex;
-  flex-direction: column;
+/* Browsers that can't blur get a nearly solid panel, so the menu stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sheet {
+    background: rgb(242 243 239 / 0.97);
+  }
 }
 
 .sheet::backdrop {
-  background: rgb(14 22 18 / 0.5);
+  background: rgb(14 22 18 / 0.2);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .sheet[open] {
-    animation: sheet-in 420ms var(--ease-out);
-  }
-
-  .sheet[open]::backdrop {
-    animation: fade-in 300ms var(--ease-out);
-  }
+.sheetInner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: env(safe-area-inset-top) var(--gutter) calc(env(safe-area-inset-bottom) + var(--space-6));
+  outline: none;
 }
 
-@keyframes sheet-in {
-  from {
-    transform: translateX(40px);
-    opacity: 0;
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
+/* Same height as the header, so the close button lands where the menu button was. */
 .sheetTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 56px;
+  min-height: var(--header-h);
 }
 
 .sheetTop .menuButton {
   display: grid;
+  border-color: rgb(19 38 29 / 0.18);
+  background: rgb(255 255 255 / 0.5);
 }
 
 .sheetList {
-  margin-top: var(--space-5);
-  border-top: 1px solid var(--mist-200);
+  width: 100%;
+  max-width: 560px;
+  margin-top: var(--space-6);
+}
+
+.sheetList li {
+  border-bottom: 1px solid rgb(19 38 29 / 0.1);
 }
 
 .sheetList a {
-  display: flex;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   align-items: center;
-  min-height: 60px;
-  border-bottom: 1px solid var(--mist-200);
-  font-family: var(--font-display);
-  font-size: 1.75rem;
+  min-height: 66px;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.sheetActions {
+.sheetNo {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--sal-500);
+}
+
+.sheetLabel {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.5rem + 2vw, 2.4rem);
+  line-height: 1.1;
+  transition: transform 300ms var(--ease-out);
+}
+
+.sheetList a svg {
+  color: var(--sal-500);
+  opacity: 0.55;
+  transition:
+    transform 300ms var(--ease-out),
+    opacity 300ms var(--ease-out);
+}
+
+.sheetList a:active .sheetLabel {
+  transform: translateX(4px);
+}
+
+.sheetList a:active svg,
+.sheetList a:focus-visible svg {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+@media (hover: hover) {
+  .sheetList a:hover svg {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+}
+
+.sheetFoot {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 560px;
   margin-top: auto;
-  padding-top: var(--space-6);
+  padding-top: var(--space-7);
+}
+
+.sheetCta {
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+}
+
+/* The phone numbers as one quiet card instead of three heavy buttons. */
+.callCard {
+  overflow: hidden;
+  border: 1px solid rgb(19 38 29 / 0.08);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.55);
+}
+
+.callTitle {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 14px 16px 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.callTitle span {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.callList li + li {
+  border-top: 1px solid rgb(19 38 29 / 0.08);
+}
+
+.callList a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-hover) var(--ease-out);
+}
+
+.callList a:active {
+  background: rgb(19 38 29 / 0.05);
+}
+
+.callIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sal-900);
+  color: var(--mist-50);
+}
+
+.callNumber {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.callAction {
+  margin-left: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sal-500);
+}
+
+/* Motion: the glass fades in, the links rise one after another, and it all fades out on close. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] {
+    animation: menu-in 380ms var(--ease-out);
+  }
+
+  .sheet[open]::backdrop {
+    animation: menu-in 380ms var(--ease-out);
+  }
+
+  .sheet[open] .sheetTop,
+  .sheet[open] .sheetList li,
+  .sheet[open] .sheetFoot {
+    animation: item-in 560ms var(--ease-out) both;
+  }
+
+  .sheet[open] .sheetList li:nth-child(1) { animation-delay: 60ms; }
+  .sheet[open] .sheetList li:nth-child(2) { animation-delay: 100ms; }
+  .sheet[open] .sheetList li:nth-child(3) { animation-delay: 140ms; }
+  .sheet[open] .sheetList li:nth-child(4) { animation-delay: 180ms; }
+  .sheet[open] .sheetList li:nth-child(5) { animation-delay: 220ms; }
+  .sheet[open] .sheetList li:nth-child(6) { animation-delay: 260ms; }
+
+  .sheet[open] .sheetFoot {
+    animation-delay: 300ms;
+  }
+
+  .sheet[data-closing],
+  .sheet[data-closing]::backdrop {
+    animation: menu-out 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .sheet[data-closing] .sheetInner {
+    animation: inner-out 240ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes inner-out {
+  to {
+    transform: translateY(-8px);
+  }
 }
 
 :global(html:has(dialog[open])) {

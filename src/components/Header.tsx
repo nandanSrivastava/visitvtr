@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { site } from "@/content/site";
 import { helloMessage, waLink } from "@/lib/whatsapp";
 import { Icon } from "./Icon";
@@ -31,8 +31,44 @@ export function Header({ solid = false, homeHref = "#top" }: Props) {
     return () => io.disconnect();
   }, [solid]);
 
-  const openMenu = () => menuRef.current?.showModal();
-  const closeMenu = () => menuRef.current?.close();
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+
+  const openMenu = () => {
+    const menu = menuRef.current;
+    if (!menu || menu.open) return;
+    menu.showModal();
+    setMenuOpen(true);
+    // Focus the panel itself, not the close button, so no focus ring flashes on a tap.
+    // Tab still reaches the close button first.
+    sheetRef.current?.focus({ preventScroll: true });
+  };
+
+  /** Fades the menu out, then closes it and runs `after` (e.g. scrolling to a section). */
+  const closeMenu = (after?: () => void) => {
+    const menu = menuRef.current;
+    if (!menu?.open || closing) return;
+    const finish = () => {
+      menu.close();
+      setClosing(false);
+      setMenuOpen(false);
+      after?.();
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    setClosing(true);
+    window.setTimeout(finish, 240);
+  };
+
+  /** Menu links on the home page close the menu first, then glide to the section. */
+  const goTo = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (prefix) return; // other pages: a normal link to the home page
+    e.preventDefault();
+    closeMenu(() => {
+      if (window.location.hash === hash) document.querySelector(hash)?.scrollIntoView();
+      else window.location.hash = hash;
+    });
+  };
 
   return (
     <header className={`${styles.header} ${overHero ? `${styles.clear} on-dark` : styles.solid}`}>
@@ -61,44 +97,83 @@ export function Header({ solid = false, homeHref = "#top" }: Props) {
             <Icon name="whatsapp" />
             Chat on WhatsApp
           </a>
-          <button type="button" className={styles.menuButton} onClick={openMenu} aria-label="Open menu" aria-haspopup="dialog">
+          <button
+            type="button"
+            className={styles.menuButton}
+            onClick={openMenu}
+            aria-label="Open menu"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+          >
             <Icon name="menu" />
           </button>
         </div>
       </div>
 
-      <dialog ref={menuRef} className={styles.sheet} aria-label="Menu">
-        <div className={styles.sheetTop}>
-          <span className={styles.brand} translate="no">
-            <BrandMark />
-            <span>{site.name}</span>
-          </span>
-          <button type="button" className={styles.menuButton} onClick={closeMenu} aria-label="Close menu">
-            <Icon name="close" />
-          </button>
-        </div>
-        <nav aria-label="Menu">
-          <ul role="list" className={styles.sheetList}>
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={`${prefix}${item.href}`} onClick={closeMenu}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className={styles.sheetActions}>
-          <a className="btn" href={`${prefix}#plan`} onClick={closeMenu}>
-            <Icon name="whatsapp" />
-            Plan my trip on WhatsApp
-          </a>
-          {site.phones.map((p) => (
-            <a key={p.dial} className="btn btn--ghost" href={`tel:${p.dial}`}>
-              <Icon name="phone" />
-              Call {p.display}
+      <dialog
+        ref={menuRef}
+        className={styles.sheet}
+        aria-label="Menu"
+        data-closing={closing || undefined}
+        onCancel={(e) => {
+          // Esc: fade out like the close button instead of vanishing.
+          e.preventDefault();
+          closeMenu();
+        }}
+      >
+        <div ref={sheetRef} className={styles.sheetInner} tabIndex={-1}>
+          <div className={styles.sheetTop}>
+            <span className={styles.brand} translate="no">
+              <BrandMark />
+              <span>{site.name}</span>
+            </span>
+            <button type="button" className={styles.menuButton} onClick={() => closeMenu()} aria-label="Close menu">
+              <Icon name="close" />
+            </button>
+          </div>
+
+          <nav aria-label="Menu">
+            <ul role="list" className={styles.sheetList}>
+              {navItems.map((item, i) => (
+                <li key={item.href}>
+                  <a href={`${prefix}${item.href}`} onClick={(e) => goTo(e, item.href)}>
+                    <span className={styles.sheetNo} aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className={styles.sheetLabel}>{item.label}</span>
+                    <Icon name="arrow" size={20} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.sheetFoot}>
+            <a className={`btn ${styles.sheetCta}`} href={`${prefix}#plan`} onClick={(e) => goTo(e, "#plan")}>
+              <Icon name="whatsapp" />
+              Plan my trip on WhatsApp
             </a>
-          ))}
+            <div className={styles.callCard}>
+              <p className={styles.callTitle}>
+                Call us <span>{site.supportHours}</span>
+              </p>
+              <ul role="list" className={styles.callList}>
+                {site.phones.map((p) => (
+                  <li key={p.dial}>
+                    <a href={`tel:${p.dial}`}>
+                      <span className={styles.callIcon} aria-hidden="true">
+                        <Icon name="phone" size={16} />
+                      </span>
+                      <span className={styles.callNumber}>{p.display}</span>
+                      <span className={styles.callAction} aria-hidden="true">
+                        Call
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </dialog>
     </header>
