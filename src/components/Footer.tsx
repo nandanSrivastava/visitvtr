@@ -17,9 +17,9 @@ export function Footer() {
                 className={styles.badge}
                 src="/brand/badge-480.webp"
                 srcSet="/brand/badge-480.webp 480w, /brand/badge-960.webp 960w"
-                sizes="200px"
+                sizes="180px"
                 width={480}
-                height={523}
+                height={480}
                 alt={`${site.name} logo`}
                 loading="lazy"
                 decoding="async"

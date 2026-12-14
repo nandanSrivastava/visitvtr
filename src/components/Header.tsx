@@ -180,8 +180,7 @@ export function Header({ solid = false, homeHref = "#top" }: Props) {
   );
 }
 
-/** Wordmark glyph: the sun rising over the river, matching the hero. */
-/** The round tiger mark, cut from the logo artwork (assets/visitvtr.png, see scripts/make-logo-assets.py). */
+/** The logo (assets/visitvtr.png, resized by scripts/make-logo-assets.py). */
 export function BrandMark() {
   return (
     // Static export has no image server; the mark is a pre-sized WebP.

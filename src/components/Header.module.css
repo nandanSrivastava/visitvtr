@@ -397,12 +397,11 @@
   overflow: hidden;
 }
 
-/* The round tiger mark from the logo, with a cream ring like the badge's own border. */
+/* The whole logo, square, on its own cream background. */
 .mark {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid #f4f0e4;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.28);
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
 }
