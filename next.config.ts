@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   images: { unoptimized: true },
+  // Don't write AGENTS.md (AI-assistant notes) into the project, and don't check npm for
+  // upgrades during builds: the site needs neither, and builds stay offline.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;

@@ -415,15 +415,11 @@ export const facts = {
     { label: "Morning", times: ["6:00–8:00am", "8:00–10:00am"] },
     { label: "Evening", times: ["3:00–4:30pm", "4:30–6:00pm"] },
   ],
-  slotsNote:
-    "Slot times come from a third-party listing. We confirm the exact times when we book.",
   rules: [
     "A jeep holds 6 adults. Children above 5 count as adults.",
     "Missing your slot cancels the booking automatically.",
   ],
   gates: ["Valmiki Nagar", "Manguraha", "Naurangia", "Gobardhana", "Manpur"],
-  officialRooms:
-    "The forest department also has its own rooms and huts, booked on the official site.",
 };
 
 export const experiences: Experience[] = [
@@ -1005,18 +1001,6 @@ export const roomCategories: RoomCategory[] = [
   { id: "family", name: "Family suites", text: "Bigger rooms for 2 to 5 guests." },
   { id: "resort", name: "Resort rooms", text: "Rooms with a pool and restaurant, some with Himalaya views or breakfast." },
   { id: "suite", name: "Suites", text: "The best rooms in Valmiki Nagar, for a special trip." },
-];
-
-export const houseRules = [
-  { title: "No alcohol", text: "Bihar has total prohibition. Guests and hosts can't drink, serve or carry alcohol." },
-  {
-    title: "Forest manners",
-    text: "Stay quiet, keep your distance from animals, don't feed wildlife or litter, don't fly drones without permission, and follow forest staff.",
-  },
-  {
-    title: "Foreign guests",
-    text: "Your host must report your stay to the immigration authorities (Form C). Please share your passport details when you book.",
-  },
 ];
 
 /** The house rules in one line, shown under Stays. The full text is in the FAQ. */

@@ -1,0 +1,5 @@
+# Bun settings. Install scripts from dependencies are blocked by the empty
+# "trustedDependencies" list in package.json (bun's built-in allow-list is ignored).
+[install]
+# Pin exact versions so every install is reproducible.
+exact = true

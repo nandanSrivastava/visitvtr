@@ -10,16 +10,13 @@ export type IconName =
   | "check"
   | "minus"
   | "plus"
-  | "external"
   | "rail"
   | "road"
   | "air"
   | "border"
-  | "instagram"
-  | "info"
   | "copy";
 
-// One authored set on a 24px grid, 1.75 stroke, round caps. WhatsApp and Instagram use their real marks.
+// One authored set on a 24px grid, 1.75 stroke, round caps. WhatsApp uses its real mark.
 const paths: Record<Exclude<IconName, "whatsapp">, React.ReactNode> = {
   phone: (
     <path d="M5.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 7 7l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2Z" />
@@ -31,7 +28,6 @@ const paths: Record<Exclude<IconName, "whatsapp">, React.ReactNode> = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   minus: <path d="M5 12h14" />,
   plus: <path d="M12 5v14M5 12h14" />,
-  external: <path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />,
   rail: (
     <>
       <rect x="6" y="3" width="12" height="13" rx="3" />
@@ -45,19 +41,6 @@ const paths: Record<Exclude<IconName, "whatsapp">, React.ReactNode> = {
       <rect x="4" y="5" width="16" height="14" rx="2.5" />
       <circle cx="9.5" cy="11" r="2" />
       <path d="M6.5 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3M14.5 10h3M14.5 13.5h3" />
-    </>
-  ),
-  instagram: (
-    <>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <path d="M17.3 6.7h.01" />
-    </>
-  ),
-  info: (
-    <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 11v5.5M12 7.8h.01" />
     </>
   ),
   copy: (
