@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { helloMessage, waLink } from "@/lib/whatsapp";
-import { BrandMark } from "./Header";
 import { Icon } from "./Icon";
 import styles from "./Footer.module.css";
 
@@ -12,8 +11,19 @@ export function Footer() {
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <p className={styles.brand} translate="no">
-              <BrandMark />
-              {site.name}
+              {/* The full logo badge, pre-sized WebP (static export has no image server). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className={styles.badge}
+                src="/brand/badge-480.webp"
+                srcSet="/brand/badge-480.webp 480w, /brand/badge-960.webp 960w"
+                sizes="200px"
+                width={480}
+                height={523}
+                alt={`${site.name} logo`}
+                loading="lazy"
+                decoding="async"
+              />
             </p>
             <p className={styles.tag}>A local travel desk for the Valmiki Tiger Reserve.</p>
             <div className={styles.contact}>

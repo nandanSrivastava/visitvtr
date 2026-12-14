@@ -16,18 +16,18 @@
   gap: var(--space-8);
 }
 
-/* Wordmark: bold grotesque capitals with wide tracking (the display serif has only one weight). */
+/* The full logo badge sits on a card the colour of its own background. */
 .brand {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-body);
-  font-size: 1.5rem;
-  font-weight: 750;
-  letter-spacing: 0.16em;
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--mist-50);
+}
+
+.badge {
+  width: 200px;
+  height: auto;
+  padding: 10px;
+  border-radius: 24px;
+  background: rgb(244 240 228);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
 }
 
 .tag {

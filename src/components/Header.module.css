@@ -397,19 +397,30 @@
   overflow: hidden;
 }
 
+/* Colours taken from the logo badge. The pale edge echoes its outer ring and keeps the mark clear on the photo. */
 .mark {
   flex: none;
+  width: 50px;
+  height: 40px;
 }
 
-.markGround {
-  fill: var(--sal-700);
+.markEdge {
+  fill: #f4f0e4;
+}
+
+.markForest {
+  fill: #174629;
+}
+
+.markSky {
+  fill: #f4a93b;
 }
 
 .markSun {
-  fill: var(--sikki-400);
+  fill: #fde09a;
 }
 
 .markRiver {
-  stroke: var(--gandak-400);
   fill: none;
+  stroke: #afcebc;
 }

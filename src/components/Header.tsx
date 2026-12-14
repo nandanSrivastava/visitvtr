@@ -181,13 +181,20 @@ export function Header({ solid = false, homeHref = "#top" }: Props) {
 }
 
 /** Wordmark glyph: the sun rising over the river, matching the hero. */
+/**
+ * Small mark from the Visit VTR logo: its dome, sun rising over the forest, and the Gandak.
+ * The full illustrated badge (public/brand/badge-*.webp) is too detailed below about 120px,
+ * so this flat version is used in the header, the menu and the browser tab.
+ */
 export function BrandMark() {
   return (
-    <svg className={styles.mark} viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
-      <circle className={styles.markGround} cx="16" cy="16" r="15" />
-      <circle className={styles.markSun} cx="16" cy="17" r="6.5" />
-      <path className={styles.markGround} d="M3 18.5h26v1.8H3z" />
-      <path className={styles.markRiver} d="M5 22h22M8 25.5h16" strokeWidth="1.8" strokeLinecap="round" />
+    <svg className={styles.mark} viewBox="0 0 40 32" width="50" height="40" aria-hidden="true" focusable="false">
+      <path className={styles.markEdge} d="M4.06 31.2A19.2 19.2 0 1 1 35.94 31.2Z" />
+      <path className={styles.markForest} d="M4.84 30.2A18 18 0 1 1 35.16 30.2Z" />
+      <path className={styles.markSky} d="M6.27 27.7A15.5 15.5 0 1 1 33.73 27.7Z" />
+      <circle className={styles.markSun} cx="20" cy="20" r="6.5" />
+      <path className={styles.markForest} d="M4.63 22.5C12 19 16 23.5 22 21.3C27 19.5 31 20.5 35.37 22.5L34 28.6H6Z" />
+      <path className={styles.markRiver} d="M11 24.6H29M14.5 26.4H25.5" strokeWidth="1.1" strokeLinecap="round" />
     </svg>
   );
 }
