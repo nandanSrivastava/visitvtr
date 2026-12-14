@@ -397,11 +397,11 @@
   overflow: hidden;
 }
 
-/* The whole logo, square, on its own cream background. */
+/* The whole logo badge, round. */
 .mark {
   flex: none;
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: 50%;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
 }

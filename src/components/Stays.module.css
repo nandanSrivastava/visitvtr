@@ -101,6 +101,8 @@
   }
 }
 
+/* Narrow phones: each room type stacks into a left-aligned price list, so every price
+   starts at the same edge and every Book button lines up on the right. */
 @media (max-width: 440px) {
   .row {
     grid-template-columns: minmax(0, 1fr);
@@ -125,21 +127,5 @@
 
   .note {
     flex: none;
-  }
-}
-
-/* Narrow phones, where each room type is stacked: centred, price and Book side by side below. */
-@media (max-width: 440px) {
-  .row {
-    text-align: center;
-  }
-
-  .text {
-    margin-inline: auto;
-  }
-
-  .side {
-    justify-content: center;
-    gap: var(--space-5);
   }
 }

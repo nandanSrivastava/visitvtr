@@ -16,7 +16,7 @@
   gap: var(--space-8);
 }
 
-/* The logo, square, on its own cream background. */
+/* The whole logo badge, round: a cream seal on the dark footer. */
 .brand {
   display: flex;
 }
@@ -24,7 +24,7 @@
 .badge {
   width: 180px;
   height: 180px;
-  border-radius: 12px;
+  border-radius: 50%;
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
 }
 
