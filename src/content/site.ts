@@ -64,13 +64,10 @@ export const site = {
   instagram: "",
   supportHours: "7am to 10pm, every day",
   grievance: {
-    // Required by consumer law (PRD section 11). Phones set by the owner on 14 Dec 2026.
-    // TODO: the grievance officer's name and email.
-    name: "TODO: your name",
-    phones: [
-      { display: "+91 98012 80681", dial: "+919801280681" },
-      { display: "+91 77820 82155", dial: "+917782082155" },
-    ],
+    // Required by consumer law (PRD section 11). Name and mobile set by the owner on 14 Dec 2026.
+    // TODO: the grievance officer's email.
+    name: "Nitesh Kumar",
+    phones: [{ display: "+91 77649 41021", dial: "+917764941021" }],
     email: "hello@example.com",
   },
   disclaimer:
