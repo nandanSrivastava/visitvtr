@@ -16,16 +16,17 @@
   gap: var(--space-8);
 }
 
-/* Wordmark: heavy grotesque, normal case, slightly tight (the display serif has only one weight). */
+/* Wordmark: bold grotesque capitals with wide tracking (the display serif has only one weight). */
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
   font-family: var(--font-body);
-  font-size: 1.75rem;
-  font-weight: 800;
-  letter-spacing: -0.015em;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: 0.16em;
   line-height: 1;
+  text-transform: uppercase;
   color: var(--mist-50);
 }
 
