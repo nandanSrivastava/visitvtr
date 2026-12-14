@@ -10,7 +10,7 @@ Hotel names and their published rates are in `src/content/stays-data.ts`. The si
 
 Before launch, fill in every `TODO` in that file. `bun run build` lists the ones still left:
 
-- Domain and Instagram URL (the Instagram link stays hidden until it's set)
+- Instagram URL (the link stays hidden until it's set)
 - Prices for experiences (leave as `null` to show "Price on request")
 - Hotel rates in `stays-data.ts`: confirm each with the hotel before launch
 - `facts.lastVerified`: change it only after re-checking the official VTR site, and do that every month
@@ -35,6 +35,8 @@ bun run typecheck
 1. Push this folder to a GitHub repository.
 2. In Cloudflare Pages, connect the repository and set the build command to `bun run build` and the output folder to `out`. Cloudflare detects Bun from `bun.lock`.
 3. Add your domain and turn on "Always use HTTPS".
+
+The site's public address (used by WhatsApp and social link previews) comes from the build: set `SITE_URL` (e.g. `https://www.yourdomain.in`) in the host's environment variables. On Vercel it is picked up automatically from the project's production domain.
 
 `out/_headers` applies the security headers: a strict Content-Security-Policy, HSTS, no framing, and no camera, microphone or location access. Netlify reads the same file.
 

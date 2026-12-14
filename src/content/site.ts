@@ -44,8 +44,8 @@ export type Trip = {
 
 export const site = {
   name: "Visit VTR",
-  // TODO: set your real domain once you buy it (used for share previews and links).
-  url: "https://www.example.com",
+  // The public address, set at build time in next.config.ts (SITE_URL, or the address Vercel provides).
+  url: process.env.SITE_URL ?? "https://www.example.com",
   description:
     "Plan a 1–3 day trip to Valmiki Tiger Reserve, Bihar's only tiger reserve: Tharu homestays, Gandak boat rides, temple visits and jungle safaris booked for you, all on one WhatsApp number.",
   /** WhatsApp number for every "WhatsApp us" button, digits only with country code. */

@@ -2,7 +2,15 @@ import type { NextConfig } from "next";
 
 // Static export: the whole site is plain files, so there is no server to attack.
 // Security headers for the host live in public/_headers (Cloudflare Pages / Netlify).
+
+// The site's public address, used in share previews (og:image must be a full URL) and canonical links.
+// Order: SITE_URL if set (e.g. your own domain), else the production address Vercel gives the build
+// (your custom domain once added there, otherwise the vercel.app one), else a placeholder.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = (process.env.SITE_URL || (vercelUrl ? `https://${vercelUrl}` : "https://www.example.com")).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
+  env: { SITE_URL: siteUrl },
   output: "export",
   trailingSlash: true,
   reactStrictMode: true,
