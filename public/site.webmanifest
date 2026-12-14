@@ -1,0 +1,13 @@
+{
+  "name": "Visit VTR",
+  "short_name": "Visit VTR",
+  "description": "Trips to Valmiki Tiger Reserve, planned by locals.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3f6f1",
+  "theme_color": "#0e1612",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,379 @@
+/* Visit VTR: tokens and base styles. See DESIGN.md for the reasoning. */
+
+:root {
+  --sal-950: #0e1612;
+  --sal-900: #131e19;
+  --sal-700: #24382e;
+  --sal-500: #4a6656;
+  --mist-50: #f2f3ef;
+  --mist-100: #e7e9e3;
+  --mist-200: #d5d9d1;
+  --mist-400: #aeb8b1;
+  --ink: var(--sal-900);
+  --ink-muted: #4c5852;
+  --gandak-400: #8fb3ae;
+  --sikki-300: #dcc08a;
+  --sikki-400: #c9a86a;
+  --sikki-500: #a98a4e;
+  --magenta-600: #b4465e;
+  --magenta-300: #e9a3a0;
+  --white: #fcfcfa;
+
+  --font-display: "Iowan Old Style", Georgia, serif;
+  --font-body: "Segoe UI", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --section-y: clamp(72px, 10vw, 128px);
+  --gutter: clamp(20px, 5vw, 48px);
+  --max: 1200px;
+  --header-h: 68px;
+
+  --radius-input: 12px;
+  --radius-panel: 20px;
+  --radius-frame: 32px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgb(19 30 25 / 0.06), 0 6px 16px -8px rgb(19 30 25 / 0.18);
+  --shadow-2: 0 2px 4px rgb(19 30 25 / 0.05), 0 24px 48px -20px rgb(19 30 25 / 0.32);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-press: 140ms;
+  --t-hover: 220ms;
+  --t-open: 420ms;
+
+  --focus: var(--magenta-600);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The hidden attribute always wins over a component's display rule. */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  background: var(--sal-950);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--mist-50);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--sikki-300);
+  color: var(--sal-950);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* width/height attributes reserve space; this keeps the proportions when CSS changes the width. */
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h3,
+h4 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--t-hover) var(--ease-out), color var(--t-hover) var(--ease-out);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-dark {
+  --focus: var(--magenta-300);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--sikki-400);
+  color: var(--sal-950);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Layout */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.5rem);
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.section-lede {
+  margin-top: var(--space-4);
+  max-width: 56ch;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+}
+
+.on-dark .section-lede {
+  color: var(--mist-400);
+}
+
+/* Lining, proportional figures: tabular ones give the comma a full digit's width in this face. */
+.figures {
+  font-variant-numeric: lining-nums proportional-nums;
+  font-weight: 600;
+}
+
+/* Buttons: one family, three weights of emphasis. */
+
+.btn {
+  --btn-bg: var(--sikki-400);
+  --btn-fg: var(--sal-950);
+  --btn-bg-hover: var(--sikki-300);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 6px 16px -8px rgb(14 22 18 / 0.45);
+  transition:
+    transform var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out),
+    border-color var(--t-hover) var(--ease-out);
+}
+
+.btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.35) inset, 0 12px 24px -10px rgb(14 22 18 / 0.5);
+  }
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: var(--t-press);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.2) inset, 0 2px 6px -2px rgb(14 22 18 / 0.4);
+}
+
+.btn--dark {
+  --btn-bg: var(--sal-900);
+  --btn-fg: var(--mist-50);
+  --btn-bg-hover: var(--sal-700);
+  box-shadow: 0 6px 16px -8px rgb(14 22 18 / 0.5);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  --btn-bg-hover: rgb(19 30 25 / 0.06);
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+.on-dark .btn--ghost {
+  --btn-bg-hover: rgb(242 243 239 / 0.08);
+}
+
+@media (hover: hover) {
+  .btn--ghost:hover {
+    box-shadow: none;
+  }
+}
+
+.btn--small {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.9375rem;
+}
+
+/* Inline link with a drawn underline */
+.link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.price-request {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+/* Native <details> disclosure shared by FAQ and legal pages */
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* next/font sets --font-caslon and --font-schibsted on this wrapper, so the stacks must resolve here. */
+.app {
+  --font-display: var(--font-caslon), "Iowan Old Style", Georgia, serif;
+  --font-body: var(--font-schibsted), "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-body);
+}
+
+main:focus {
+  outline: none;
+}

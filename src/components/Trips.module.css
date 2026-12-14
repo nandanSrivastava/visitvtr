@@ -1,0 +1,405 @@
+.section {
+  background: var(--mist-100);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-5) var(--space-8);
+  align-items: end;
+}
+
+.head :global(.section-lede) {
+  margin-top: 0;
+}
+
+/* Segmented control: one list on screen at a time. */
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  max-width: 100%;
+  margin-top: var(--space-7);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--mist-200);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--sal-900);
+  color: var(--mist-50);
+}
+
+@media (hover: hover) {
+  .tab[aria-selected="false"]:hover {
+    color: var(--ink);
+  }
+}
+
+.tabCount {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.tabPanel {
+  margin-top: var(--space-5);
+}
+
+.short {
+  max-width: 60ch;
+  color: var(--ink-muted);
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sikki-300);
+  color: var(--sal-950);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+/* Practical notes stay folded until someone wants them. */
+.notes {
+  margin-top: var(--space-5);
+  border-radius: var(--radius-input);
+  background: var(--mist-50);
+}
+
+.notes summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: 0 var(--space-5);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes summary::after {
+  content: "+";
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sal-500);
+}
+
+.notes[open] summary::after {
+  content: "\2212";
+}
+
+.noteList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-7);
+  margin: 0;
+  padding: var(--space-2) var(--space-5) var(--space-5);
+}
+
+.noteList dt {
+  font-weight: 600;
+}
+
+.noteList dd {
+  margin: 4px 0 0;
+  max-width: 46ch;
+  color: var(--ink-muted);
+}
+
+/* Itinerary: days are a real sequence, so they are numbered by name. */
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.dayTitle {
+  font-size: 0.9375rem;
+  color: var(--sal-500);
+}
+
+/* Two classes so the global list reset (ul[role="list"] { padding: 0 }) doesn't win. */
+.days .dayItems {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-2);
+  padding-left: 14px;
+  border-left: 2px solid color-mix(in srgb, var(--sikki-400) 55%, transparent);
+}
+
+.inclusions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-5);
+}
+
+/* Links an overnight trip, or one without a stay, to the room types in Stays. */
+.stayNote {
+  grid-column: 1 / -1;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--mist-200);
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.listTitle {
+  font-size: 0.9375rem;
+  color: var(--sal-500);
+}
+
+.ticks,
+.dashes {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--space-2);
+}
+
+.ticks li,
+.dashes li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.ticks svg,
+.dashes svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+.ticks svg {
+  color: var(--sal-500);
+}
+
+.dashes {
+  color: var(--ink-muted);
+}
+
+/* Accordion */
+.accordion {
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--mist-200);
+}
+
+.row {
+  border-bottom: 1px solid var(--mist-200);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.rowHeading {
+  font-weight: inherit;
+}
+
+.trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 76px;
+  padding: var(--space-4) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.triggerName {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  line-height: 1.15;
+}
+
+.triggerMeta {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.triggerPrice {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--mist-200);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.length {
+  white-space: nowrap;
+}
+
+.perPerson {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.chevron {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--mist-200);
+  background: var(--mist-50);
+  transition:
+    transform var(--t-open) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out),
+    border-color var(--t-hover) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .trigger:hover .chevron {
+    border-color: var(--sal-500);
+  }
+}
+
+.row[data-open] .chevron {
+  transform: rotate(180deg);
+  background: var(--sal-900);
+  border-color: var(--sal-900);
+  color: var(--mist-50);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-open) var(--ease-out);
+}
+
+.row[data-open] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  padding: var(--space-2) 0 var(--space-7);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--t-open) var(--ease-out),
+    transform var(--t-open) var(--ease-out);
+}
+
+.row[data-open] .panelGrid {
+  opacity: 1;
+  transform: none;
+}
+
+.pitch {
+  max-width: 48ch;
+  font-size: 1.125rem;
+}
+
+.panelFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--mist-200);
+}
+
+@media (max-width: 900px) {
+  .head,
+  .noteList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panelGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 560px) {
+  .trigger {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+
+  .triggerMeta {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .chevron {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+}
+
+/* Phones: the three tabs share the width evenly so none is cut off. */
+@media (max-width: 560px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .tab {
+    justify-content: center;
+    padding: 0 6px;
+    font-size: 0.875rem;
+  }
+
+  .tabCount {
+    display: none;
+  }
+}
+
+/* Narrow phones: the price moves under the trip length instead of squeezing beside it,
+   and two-line tab labels stay centred. */
+@media (max-width: 400px) {
+  .triggerPrice {
+    display: block;
+    margin: 2px 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .tab {
+    padding: 6px 4px;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+}

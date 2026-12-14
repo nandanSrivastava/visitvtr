@@ -1,0 +1,165 @@
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-6) var(--space-8);
+  align-items: end;
+}
+
+.head h2 {
+  max-width: 16ch;
+}
+
+.head :global(.section-lede) {
+  margin-top: 0;
+}
+
+.share {
+  margin-top: var(--space-4);
+  max-width: 44ch;
+  font-weight: 600;
+}
+
+/* Three photo cards a row on desktop, two on tablets, a swipeable rail on phones.
+   [role] lifts specificity above the global list reset, which zeroes padding. */
+.grid[role="list"] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-7) clamp(20px, 2.4vw, 32px);
+  margin-top: var(--space-8);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-panel);
+  background: var(--mist-200);
+  isolation: isolate;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-7) var(--space-4) var(--space-3);
+  background: linear-gradient(0deg, rgb(14 22 18 / 0.72), rgb(14 22 18 / 0));
+  color: var(--mist-50);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: var(--space-5);
+}
+
+.name {
+  font-size: 1.375rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.summary {
+  margin-top: var(--space-2);
+  color: var(--ink-muted);
+}
+
+.meta {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--sal-500);
+}
+
+/* Where to book it. Sits at the card's foot so the links line up across a row. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: var(--space-3);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--sal-900);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 4px;
+}
+
+.link svg {
+  flex: none;
+  transition: transform var(--t-hover) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .img {
+    transition: transform 1200ms var(--ease-out);
+  }
+
+  .card:hover .img {
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 1000px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .grid[role="list"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones: a horizontal rail that snaps card by card, with the next card peeking in. */
+@media (max-width: 640px) {
+  .grid[role="list"] {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: var(--space-4);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    padding-bottom: var(--space-3);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    scroll-snap-align: start;
+  }
+}

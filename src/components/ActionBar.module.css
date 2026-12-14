@@ -1,0 +1,67 @@
+.bar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: none;
+  gap: var(--space-2);
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  background: rgb(242 243 239 / 0.97);
+  box-shadow: 0 -1px 0 var(--mist-200), 0 -12px 28px -20px rgb(19 30 25 / 0.5);
+}
+
+.primary {
+  flex: 1 1 auto;
+}
+
+.secondary {
+  flex: 0 0 auto;
+  min-width: 112px;
+}
+
+.float {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--sal-700);
+  color: var(--mist-50);
+  box-shadow: var(--shadow-2);
+  transition:
+    transform var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .float:hover {
+    transform: translateY(-2px);
+    background: var(--sal-500);
+  }
+}
+
+.float:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 760px) {
+  .bar {
+    display: flex;
+  }
+
+  .float {
+    display: none;
+  }
+}
+
+/* Phones held sideways: the screen is too short for a fixed bar. The header keeps its WhatsApp
+   button, and the menu has both phone numbers. */
+@media (max-height: 500px) and (max-width: 960px) {
+  .bar,
+  .float {
+    display: none;
+  }
+}

@@ -1,0 +1,491 @@
+.section {
+  background: var(--mist-100);
+}
+
+/* Heading, then the form, then "What happens next". On wide screens the form sits on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-8);
+  align-items: start;
+}
+
+.intro {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.nextBlock {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.card {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.nextTitle {
+  margin-top: var(--space-7);
+  font-size: 1rem;
+}
+
+.next {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.next li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  max-width: 46ch;
+  color: var(--ink-muted);
+}
+
+.nextNo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sal-900);
+  color: var(--mist-50);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: var(--radius-frame);
+  background: var(--white);
+  box-shadow: var(--shadow-2);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Optional fields stay folded so the form reads as four quick questions. */
+.more {
+  border-top: 1px solid var(--mist-200);
+  border-bottom: 1px solid var(--mist-200);
+}
+
+.more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 52px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more summary::after {
+  content: "+";
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sal-500);
+}
+
+.more[open] summary::after {
+  content: "\2212";
+}
+
+.moreBody {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-2) 0 var(--space-5);
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--mist-200);
+  border-radius: var(--radius-input);
+  background: var(--mist-50);
+  color: var(--ink);
+  caret-color: var(--magenta-600);
+  font-size: 1rem; /* 16px stops iOS from zooming into the field */
+  transition:
+    border-color var(--t-hover) var(--ease-out),
+    background-color var(--t-hover) var(--ease-out),
+    box-shadow var(--t-hover) var(--ease-out);
+}
+
+.input::placeholder {
+  color: #6b7570;
+}
+
+@media (hover: hover) {
+  .input:hover {
+    border-color: var(--mist-400);
+  }
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--magenta-600);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgb(180 70 94 / 0.18);
+}
+
+.input[aria-invalid="true"] {
+  border-color: #b3261e;
+  background: #fdf3f2;
+}
+
+select.input {
+  appearance: none;
+  padding-right: 42px;
+  background-color: var(--mist-50);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313261d' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+  color: var(--ink);
+}
+
+select.input:invalid,
+select.input option[value=""] {
+  color: #6b7570;
+}
+
+textarea.input {
+  min-height: 96px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr) 50px;
+  min-height: 50px;
+  overflow: hidden;
+  border: 1px solid var(--mist-200);
+  border-radius: var(--radius-input);
+  background: var(--mist-50);
+  transition: border-color var(--t-hover) var(--ease-out), box-shadow var(--t-hover) var(--ease-out);
+}
+
+.stepper:focus-within {
+  border-color: var(--magenta-600);
+  box-shadow: 0 0 0 3px rgb(180 70 94 / 0.18);
+}
+
+.stepper[data-invalid] {
+  border-color: #b3261e;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--sal-700);
+  transition: background-color var(--t-hover) var(--ease-out), transform var(--t-press) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .stepper button:hover:not(:disabled) {
+    background: var(--mist-100);
+  }
+}
+
+.stepper button:active:not(:disabled) {
+  transform: scale(0.9);
+}
+
+.stepper button:disabled {
+  color: var(--mist-400);
+  cursor: not-allowed;
+}
+
+.stepper button:focus-visible {
+  outline-offset: -3px;
+}
+
+.stepper input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font-size: 1.125rem;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.stepper input:focus-visible {
+  outline: none;
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.error {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #b3261e;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--mist-200);
+  border-radius: var(--radius-pill);
+  background: var(--mist-50);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  user-select: none;
+  transition:
+    background-color var(--t-hover) var(--ease-out),
+    border-color var(--t-hover) var(--ease-out),
+    color var(--t-hover) var(--ease-out),
+    transform var(--t-press) var(--ease-out);
+}
+
+.chip svg {
+  width: 0;
+  opacity: 0;
+  transition: width var(--t-hover) var(--ease-out), opacity var(--t-hover) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .chip:hover span {
+    border-color: var(--sal-500);
+  }
+}
+
+.chip:active span {
+  transform: scale(0.97);
+}
+
+.chip input:checked + span {
+  border-color: var(--sal-900);
+  background: var(--sal-900);
+  color: var(--mist-50);
+}
+
+.chip input:checked + span svg {
+  width: 16px;
+  opacity: 1;
+  color: var(--sikki-300);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.submitRow {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-top: var(--space-2);
+}
+
+.privacy {
+  max-width: 52ch;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+/* Confirmation */
+.done {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding-block: var(--space-5);
+}
+
+.done:focus {
+  outline: none;
+}
+
+.done p {
+  max-width: 48ch;
+  color: var(--ink-muted);
+}
+
+.doneIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sal-900);
+  color: var(--sikki-300);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doneIcon {
+    animation: pop 520ms var(--ease-out) both;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+.doneTitle {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.ref {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.doneActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.edit {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--space-6);
+  }
+
+  .intro,
+  .nextBlock,
+  .card {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .nextTitle {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 520px) {
+  .row2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Dates and headcounts stay side by side on phones: they're short and read as a pair. */
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .stepper {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  .input[type="date"] {
+    padding-inline: 10px;
+  }
+
+  .submitRow :global(.btn) {
+    width: 100%;
+  }
+}
+
+/* Below 400px, two date fields side by side are narrower than the browser's date control: stack them. */
+@media (max-width: 400px) {
+  .dates {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

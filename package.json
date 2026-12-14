@@ -1,0 +1,26 @@
+{
+  "name": "visit-vtr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/verify-build.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "preview": "python3 -m http.server 4321 --bind 127.0.0.1 --directory out"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "typescript": "6.0.3"
+  }
+}
