@@ -518,11 +518,12 @@ export const experiences: Experience[] = [
 ];
 
 /**
- * Our five packages. Plans and inclusions follow Valmiki Vihar's published packages
- * (valmikivihar.com, checked 16 Dec 2026); prices set by the owner on 16 Dec 2026. Their site
- * shows only names, prices and inclusions, so the day plans and wording here are our own.
+ * Our five packages. Plans follow Valmiki Vihar's published packages (valmikivihar.com,
+ * checked 16 Dec 2026); the day plans and wording are our own. Prices set 16 Dec 2026, approved
+ * by the owner and costed on our estimates. Per-person prices need 2 or more people: the jeep,
+ * car and guide cost the same for one person as for six, so quote solo travellers on WhatsApp.
  * No crossed-out "original" prices: we show only the price we charge.
- * TODO: check each price covers your real costs before launch.
+ * TODO: check each price against your real costs, above all today's jeep safari rate.
  */
 export const trips: Trip[] = [
   {
@@ -545,13 +546,14 @@ export const trips: Trip[] = [
     ],
     includes: ["All meals", "Transport for the day", "Sightseeing", "Guide", "Jungle safari"],
     excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 1999,
+    price: 2199,
+    priceBasis: "per person, for 2 or more, including GST",
   },
   {
     id: "vtr-two-day",
     name: "Valmikinagar two-day package",
     length: "2 days, 1 night",
-    pitch: "Both sides of the border in two days: Valmikinagar's river and temples on day one, then across the barrage into Nepal, with your stay, all meals and all tickets.",
+    pitch: "Our full trip: Valmikinagar's river and temples on day one, a morning jungle safari on day two, then across the barrage into Nepal, with your stay, all meals and all tickets.",
     days: [
       {
         title: "Day 1",
@@ -566,6 +568,7 @@ export const trips: Trip[] = [
       {
         title: "Day 2",
         items: [
+          "Early morning jungle safari",
           "Breakfast",
           "Cross the barrage to Tribeni, Nepal (carry your ID)",
           "Triveni Dham and Gajendra Moksha temples",
@@ -574,10 +577,10 @@ export const trips: Trip[] = [
         ],
       },
     ],
-    includes: ["Stay for 1 night", "All meals", "Transport", "Guide", "Sightseeing in India and Nepal", "All tickets"],
-    excludes: ["Jungle safari (we can add one)", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 3999,
-    priceBasis: "per person, twin share, including GST",
+    includes: ["Stay for 1 night", "All meals", "Jungle safari", "Transport", "Guide", "Sightseeing in India and Nepal", "All tickets"],
+    excludes: ["Travel to Valmiki Nagar", "Personal expenses"],
+    price: 4999,
+    priceBasis: "per person, twin share, for 2 or more, including GST",
   },
   {
     id: "safari-zones",
@@ -593,14 +596,14 @@ export const trips: Trip[] = [
     includes: ["Meals", "Transport", "Guide", "All tickets", "Nature trail"],
     excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
     price: 24999,
-    priceBasis: "for a group of up to 6, including GST",
+    priceBasis: "for a group of up to 6 (about ₹4,170 each for 6), including GST",
     priceShort: "for up to 6",
   },
   {
     id: "nepal-one-day",
     name: "Nepal one-day package",
     length: "One day",
-    pitch: "Across the Gandak barrage into Nepal for the old temples at Tribeni and the hanging bridge, with a car and a local guide.",
+    pitch: "Across the Gandak barrage into Nepal for the old temples at Tribeni, a boat to Valmiki Ashram and the hanging bridge, with lunch, a car and a local guide.",
     days: [
       {
         title: "The day",
@@ -608,30 +611,34 @@ export const trips: Trip[] = [
           "Morning pickup in Valmiki Nagar",
           "Cross the barrage to Tribeni, Nepal",
           "Triveni Dham and Gajendra Moksha temples",
-          "Valmiki Ashram, if the river crossing is open",
+          "Boat across the river and forest walk to Valmiki Ashram, if the crossing is open",
+          "Lunch",
           "The hanging bridge",
           "Back in Valmiki Nagar by evening",
         ],
       },
     ],
-    includes: ["Transport", "Guide", "Sightseeing"],
-    excludes: ["Meals", "Temple offerings", "Personal expenses"],
+    includes: ["Transport", "Guide", "Sightseeing", "Boat to Valmiki Ashram", "Lunch"],
+    excludes: ["Breakfast and dinner", "Temple offerings", "Personal expenses"],
     price: 1799,
+    priceBasis: "per person, for 2 or more, including GST",
   },
   {
     id: "students",
     name: "Students' educational package",
     length: "One day",
-    pitch: "For school and college groups: a guided educational trail on the forest, its wildlife and conservation, then a jungle safari, with meals. Students only; please carry your student ID.",
+    pitch: "For school and college groups of 20 or more: a guided educational trail on the forest, its wildlife and conservation, then a jungle safari, with meals. Students only; please carry your student ID.",
     days: [
       {
         title: "The day",
         items: ["Pickup", "Guided educational trail in the reserve", "Jungle safari", "Lunch", "Drop by evening"],
       },
     ],
-    includes: ["Guided educational tour", "Jungle safari", "Meals"],
+    includes: ["Guided educational tour", "Jungle safari", "Meals", "1 teacher free for every 10 students"],
     excludes: ["Stay", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 1499,
+    price: 1299,
+    priceBasis: "per student, for groups of 20 or more, including GST",
+    priceShort: "per student",
   },
 ];
 
