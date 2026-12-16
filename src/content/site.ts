@@ -546,7 +546,7 @@ export const trips: Trip[] = [
     ],
     includes: ["All meals", "Transport for the day", "Sightseeing", "Guide", "Jungle safari"],
     excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 2199,
+    price: 1999,
     priceBasis: "per person, for 2 or more, including GST",
   },
   {
