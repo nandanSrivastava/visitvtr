@@ -49,8 +49,7 @@ export default function Terms() {
             {i === 0 ? "" : i === site.phones.length - 1 ? " or " : ", "}
             <a href={`tel:${p.dial}`}>{p.display}</a>
           </span>
-        ))}. We acknowledge every complaint within 48 hours and
-        aim to resolve it within a month.
+        ))}.
       </p>
     </LegalPage>
   );
