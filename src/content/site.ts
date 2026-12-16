@@ -54,7 +54,6 @@ export const site = {
   phones: [
     { display: "+91 98012 80681", dial: "+919801280681" },
     { display: "+91 77820 82155", dial: "+917782082155" },
-    { display: "+91 77649 41021", dial: "+917764941021" },
   ],
   phoneDisplay: "+91 98012 80681",
   phoneDial: "+919801280681",
