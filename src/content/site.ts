@@ -518,10 +518,10 @@ export const experiences: Experience[] = [
 ];
 
 /**
- * Our five packages. Plans, prices and inclusions match Valmiki Vihar's published packages
- * (valmikivihar.com, checked 16 Dec 2026), as the owner decided; their site shows only names,
- * prices and inclusions, so the day plans and wording here are our own. No crossed-out
- * "original" prices: we show only the price we charge.
+ * Our five packages. Plans and inclusions follow Valmiki Vihar's published packages
+ * (valmikivihar.com, checked 16 Dec 2026); prices set by the owner on 16 Dec 2026. Their site
+ * shows only names, prices and inclusions, so the day plans and wording here are our own.
+ * No crossed-out "original" prices: we show only the price we charge.
  * TODO: check each price covers your real costs before launch.
  */
 export const trips: Trip[] = [
@@ -545,7 +545,7 @@ export const trips: Trip[] = [
     ],
     includes: ["All meals", "Transport for the day", "Sightseeing", "Guide", "Jungle safari"],
     excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 1799,
+    price: 1999,
   },
   {
     id: "vtr-two-day",
@@ -576,7 +576,7 @@ export const trips: Trip[] = [
     ],
     includes: ["Stay for 1 night", "All meals", "Transport", "Guide", "Sightseeing in India and Nepal", "All tickets"],
     excludes: ["Jungle safari (we can add one)", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 3970,
+    price: 3999,
     priceBasis: "per person, twin share, including GST",
   },
   {
@@ -592,7 +592,7 @@ export const trips: Trip[] = [
     ],
     includes: ["Meals", "Transport", "Guide", "All tickets", "Nature trail"],
     excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 26500,
+    price: 24999,
     priceBasis: "for a group of up to 6, including GST",
     priceShort: "for up to 6",
   },
@@ -616,7 +616,7 @@ export const trips: Trip[] = [
     ],
     includes: ["Transport", "Guide", "Sightseeing"],
     excludes: ["Meals", "Temple offerings", "Personal expenses"],
-    price: 1449,
+    price: 1799,
   },
   {
     id: "students",
@@ -631,7 +631,7 @@ export const trips: Trip[] = [
     ],
     includes: ["Guided educational tour", "Jungle safari", "Meals"],
     excludes: ["Stay", "Travel to Valmiki Nagar", "Personal expenses"],
-    price: 1669,
+    price: 1499,
   },
 ];
 
