@@ -22,8 +22,8 @@ export function Stays({ ranges }: { ranges: RoomRange[] }) {
             Rooms we book for you
           </h2>
           <p className="section-lede">
-            Our overnight trips already include a homestay. For a hotel instead, or a room on a day visit, pick a type
-            below. We find one that&rsquo;s free for your dates and confirm it before you pay. Prices are per night,
+            Our two-day package already includes a stay. For a different kind of room, or a room on a day visit, pick a
+            type below. We find one that&rsquo;s free for your dates and confirm it before you pay. Prices are per night,
             including GST.
           </p>
         </div>

@@ -34,10 +34,12 @@ export type Trip = {
   days: { title: string; items: string[] }[];
   includes: string[];
   excludes: string[];
-  /** Price per person in rupees, including GST. null shows "Price on request". */
-  pricePerPerson: number | null;
-  /** Replaces "per person, including GST" after the price, e.g. "per person, 4 sharing a car". */
+  /** Price in rupees, including GST: per person unless priceBasis says otherwise. null shows "Price on request". */
+  price: number | null;
+  /** Replaces "per person, including GST" after the price, e.g. "for a group of up to 6, including GST". */
   priceBasis?: string;
+  /** Short form shown in the closed row; defaults to "per person". */
+  priceShort?: string;
   dates?: string;
   featured?: boolean;
 };
@@ -47,7 +49,7 @@ export const site = {
   // The public address, set at build time in next.config.ts (SITE_URL, or the address Vercel provides).
   url: process.env.SITE_URL ?? "https://www.example.com",
   description:
-    "Plan a 1–3 day trip to Valmiki Tiger Reserve, Bihar's only tiger reserve: Tharu homestays, Gandak boat rides, temple visits and jungle safaris booked for you, all on one WhatsApp number.",
+    "Plan a one- or two-day trip to Valmiki Tiger Reserve, Bihar's only tiger reserve: Tharu homestays, Gandak boat rides, temple visits and jungle safaris booked for you, all on one WhatsApp number.",
   /** WhatsApp number for every "WhatsApp us" button, digits only with country code. */
   whatsapp: "919801280681",
   /** All numbers are primary. The first is used where there is room for only one. */
@@ -417,7 +419,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "boat",
-    link: { href: "#trip-jungle-weekend", label: "Part of our Jungle weekend" },
+    link: { href: "#plan", label: "Add it to your trip" },
     photo: photos.mugger,
     name: "Gandak motor boat",
     kind: "river",
@@ -430,7 +432,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "tharu-evening",
-    link: { href: "#trip-tharu-village", label: "Part of our Tharu village stay" },
+    link: { href: "#plan", label: "Add it to your trip" },
     photo: photos.tharuDance,
     name: "Tharu cultural evening",
     kind: "culture",
@@ -442,7 +444,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "village-walk",
-    link: { href: "#trip-tharu-village", label: "Part of our Tharu village stay" },
+    link: { href: "#plan", label: "Add it to your trip" },
     photo: photos.sikki,
     name: "Village walk and sikki craft",
     kind: "culture",
@@ -454,7 +456,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "triveni",
-    link: { href: "#trip-vtr-day", label: "Part of Valmiki Nagar in a day" },
+    link: { href: "#trip-vtr-one-day", label: "Part of our one-day package" },
     photo: photos.triveniGhat,
     name: "Triveni viewpoint and barrage walk",
     kind: "river",
@@ -466,7 +468,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "temples",
-    link: { href: "#trip-temple-morning", label: "See our temple days" },
+    link: { href: "#trip-vtr-one-day", label: "Part of our one-day package" },
     photo: photos.triveniTemple,
     name: "Temple circuit by e-rickshaw",
     kind: "temples",
@@ -478,7 +480,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "nature-walk",
-    link: { href: "#trip-birding", label: "Part of our Birding morning" },
+    link: { href: "#trip-safari-zones", label: "Part of our Safari zones package" },
     photo: photos.roller,
     name: "Nature walk and birding",
     kind: "nature",
@@ -502,7 +504,7 @@ export const experiences: Experience[] = [
   },
   {
     id: "ashram",
-    link: { href: "#trip-nepal-ashram", label: "Our one-day Ashram trip" },
+    link: { href: "#trip-nepal-one-day", label: "Part of our Nepal one-day package" },
     photo: photos.ashram,
     name: "Valmiki Ashram (Nepal side)",
     kind: "temples",
@@ -511,452 +513,144 @@ export const experiences: Experience[] = [
     bestTime: "Daytime",
     duration: "Half a day",
     fromPrice: null,
-    note: "Our one-day Valmiki Ashram and Triveni trip, under Nepal tours, takes you across and back.",
+    note: "Our Nepal one-day package takes you across and back.",
   },
 ];
 
 /**
- * Prices: set on 14 Dec 2026 from a comparison with other VTR sellers. Per person, twin share,
- * GST included, starting in Valmiki Nagar unless the trip says otherwise.
- * TODO: check each one against your real partner costs before launch.
- *   Others charge: VTR's own bundles ₹1,200 (day) to ₹4,500 (3D/2N ex-Patna, shared rooms, min 6);
- *   private local sellers ₹1,800 (day) and about ₹4,000 (2D/1N); private ex-Patna 2N/3D ₹9,500–10,500.
- *   Nobody sells New Year trips, Tharu homestays or trips from Gorakhpur.
+ * Our five packages. Plans, prices and inclusions match Valmiki Vihar's published packages
+ * (valmikivihar.com, checked 16 Dec 2026), as the owner decided; their site shows only names,
+ * prices and inclusions, so the day plans and wording here are our own. No crossed-out
+ * "original" prices: we show only the price we charge.
+ * TODO: check each price covers your real costs before launch.
  */
-/** One line shown above these trips in the Trips tabs. */
-export const tripsShort = "Safari weekends, Tharu village stays and seasonal fairs, starting in Valmiki Nagar.";
-
 export const trips: Trip[] = [
   {
-    id: "new-year",
-    name: "New Year at VTR",
+    id: "vtr-one-day",
+    name: "Valmikinagar one-day package",
+    length: "One day",
+    pitch: "A full day in and around the reserve: a jungle safari, the Gandak barrage and Triveni viewpoint, and the forest temples, with all meals, a car and a guide.",
+    days: [
+      {
+        title: "The day",
+        items: [
+          "Morning pickup from Valmikinagar Road station or Bagaha",
+          "Jungle safari",
+          "Lunch",
+          "Gandak barrage and the Triveni viewpoint",
+          "Jatashankar and Kauleshwar temples",
+          "Evening tea, then drop",
+        ],
+      },
+    ],
+    includes: ["All meals", "Transport for the day", "Sightseeing", "Guide", "Jungle safari"],
+    excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
+    price: 1799,
+  },
+  {
+    id: "vtr-two-day",
+    name: "Valmikinagar two-day package",
     length: "2 days, 1 night",
-    dates: "Fixed dates between 30 Dec and 2 Jan",
-    pitch: "Spend New Year's Eve by a bonfire at a homestay, then take an early safari into the reserve.",
-    featured: true,
+    pitch: "Both sides of the border in two days: Valmikinagar's river and temples on day one, then across the barrage into Nepal, with your stay, all meals and all tickets.",
     days: [
       {
         title: "Day 1",
         items: [
           "Pickup from Valmikinagar Road station or Bagaha",
-          "Check in to your homestay",
-          "Gandak boat ride and Barrage viewpoint at sunset",
-          "Bonfire evening with a Tharu dinner (no alcohol: Bihar is a dry state)",
+          "Check in to your stay",
+          "Gandak barrage and the Triveni viewpoint",
+          "Jatashankar and Kauleshwar temples",
+          "Dinner",
         ],
       },
       {
         title: "Day 2",
-        items: ["Morning jungle safari (we book it for you)", "Breakfast and check-out", "Drop to station or Bagaha"],
+        items: [
+          "Breakfast",
+          "Cross the barrage to Tribeni, Nepal (carry your ID)",
+          "Triveni Dham and Gajendra Moksha temples",
+          "Valmiki Ashram, if the river crossing is open",
+          "Lunch, then drop",
+        ],
       },
     ],
-    includes: ["Homestay for 1 night", "Dinner and breakfast", "Boat ride", "Local transfers", "Safari booked by us"],
-    excludes: ["Safari permit fee (shown separately in your quote)", "Travel to Valmiki Nagar", "Personal expenses"],
-    pricePerPerson: 4499,
+    includes: ["Stay for 1 night", "All meals", "Transport", "Guide", "Sightseeing in India and Nepal", "All tickets"],
+    excludes: ["Jungle safari (we can add one)", "Travel to Valmiki Nagar", "Personal expenses"],
+    price: 3970,
+    priceBasis: "per person, twin share, including GST",
   },
   {
-    id: "jungle-weekend",
-    name: "Jungle weekend",
-    length: "2 days, 1 night",
-    pitch: "The simplest way to do VTR properly: the river at dusk, a Tharu dinner and a morning safari.",
+    id: "safari-zones",
+    name: "Safari zones package",
+    length: "Three safari zones",
+    pitch: "For wildlife lovers: safaris in three zones of the reserve, Valmikinagar, Manguraha and Gobardhana, and a guided nature trail. One price for a group of up to 6.",
     days: [
       {
-        title: "Day 1",
-        items: ["Pickup", "Homestay check-in", "Evening Gandak boat and Barrage viewpoint", "Tharu dinner"],
+        title: "The safaris",
+        items: ["Valmikinagar zone safari", "Manguraha zone safari", "Gobardhana zone safari", "Guided nature trail", "Meals between safaris"],
       },
-      { title: "Day 2", items: ["Morning jungle safari (we book it for you)", "Drop"] },
     ],
-    includes: ["Homestay for 1 night", "Dinner and breakfast", "Boat ride", "Local transfers", "Safari booked by us"],
-    excludes: ["Safari permit fee (shown separately in your quote)", "Travel to Valmiki Nagar", "Personal expenses"],
-    pricePerPerson: 2999,
+    includes: ["Meals", "Transport", "Guide", "All tickets", "Nature trail"],
+    excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar", "Personal expenses"],
+    price: 26500,
+    priceBasis: "for a group of up to 6, including GST",
+    priceShort: "for up to 6",
   },
   {
-    id: "tharu-village",
-    name: "Tharu village stay",
-    length: "3 days, 2 nights",
-    pitch: "Two nights with a Tharu family: a cultural evening, a village walk, sikki craft, a safari and the temple circuit.",
-    days: [
-      { title: "Day 1", items: ["Pickup", "Homestay check-in", "Tharu cultural evening"] },
-      { title: "Day 2", items: ["Village walk", "Sikki craft demo", "Afternoon jungle safari (we book it for you)"] },
-      { title: "Day 3", items: ["Temple circuit", "Drop"] },
-    ],
-    includes: ["Homestay for 2 nights", "All meals at the homestay", "Cultural evening", "Village walk and craft demo", "Local transfers", "Safari booked by us"],
-    excludes: ["Safari permit fee (shown separately in your quote)", "Travel to Valmiki Nagar", "Personal expenses"],
-    pricePerPerson: 6499,
-  },
-  {
-    id: "makar-sankranti",
-    name: "Makar Sankranti fair",
-    length: "1–2 days",
-    dates: "Around 14 January",
-    pitch: "The fair on the Gandak bank, a dahi-chura meal and a gift pack of Marcha chura to take home.",
-    days: [{ title: "Fair day", items: ["Fair visit on the Gandak bank", "Dahi-chura meal", "Marcha chura gift pack"] }],
-    includes: ["Dahi-chura meal", "Marcha chura gift pack", "Local transfers"],
-    excludes: ["Stay (add one if you like)", "Travel to Valmiki Nagar"],
-    pricePerPerson: 999,
-  },
-  {
-    id: "birding",
-    name: "Birding morning",
-    length: "Half a day",
-    pitch: "An early start with a certified guide, then tea and breakfast.",
-    days: [{ title: "Morning", items: ["Early pickup", "Guided birding walk", "Tea and breakfast"] }],
-    includes: ["Certified guide", "Tea and breakfast"],
-    excludes: ["Binoculars and camera gear", "Stay"],
-    pricePerPerson: 899,
-  },
-  {
-    id: "vtr-day",
-    name: "Valmiki Nagar in a day",
+    id: "nepal-one-day",
+    name: "Nepal one-day package",
     length: "One day",
-    pitch: "For a day visit: the Gandak by boat, the barrage and Triveni viewpoint, two temples and the Eco-Park, with lunch, and a safari slot if you want one.",
-    days: [
-      {
-        title: "The day",
-        items: [
-          "Pickup from Valmikinagar Road station or Bagaha",
-          "Gandak motor boat and Barrage viewpoint",
-          "Jatashankar temple and Eco-Park",
-          "Home-style lunch",
-          "Afternoon jungle safari (optional, we book it for you)",
-          "Drop by evening",
-        ],
-      },
-    ],
-    includes: ["Car for the day", "Boat ride", "Lunch", "Entry to Eco-Park", "Safari booked by us"],
-    excludes: ["Safari permit fee (shown separately in your quote)", "Stay", "Personal expenses"],
-    pricePerPerson: 1499,
-  },
-  {
-    id: "gorakhpur",
-    name: "From Gorakhpur, door to door",
-    length: "3 days, 2 nights",
-    pitch: "Fly or train into Gorakhpur and we drive you to Valmiki Nagar and back, with two nights at a homestay, a safari morning and the river.",
-    days: [
-      { title: "Day 1", items: ["Pickup at Gorakhpur airport or station", "Drive to Valmiki Nagar", "Homestay check-in and Tharu dinner"] },
-      { title: "Day 2", items: ["Morning jungle safari (we book it for you)", "Village walk", "Gandak boat at sunset"] },
-      { title: "Day 3", items: ["Temple circuit", "Drive back to Gorakhpur for your flight or train"] },
-    ],
-    includes: ["Private car with driver, Gorakhpur to Gorakhpur", "Homestay for 2 nights", "All meals at the homestay", "Boat ride", "Safari booked by us"],
-    excludes: ["Safari permit fee (shown separately in your quote)", "Flights and trains", "Personal expenses"],
-    pricePerPerson: 9999,
-    priceBasis: "per person, 2 sharing a car and room; less per person for 4",
-  },
-
-];
-
-/**
- * The temple itineraries. Facts checked 14 Dec 2026 against valmikitigerreserve.com, the West
- * Champaran and Bihar Tourism sites and news reports. Temple timings aren't published for the
- * local temples. TODO: confirm timings, the Valmiki Ashram crossing and the Someshwar trek locally.
- */
-export const temples = {
-  title: "Temple days on both banks of the Gandak.",
-  /** One line shown above the temple itineraries in the Trips tabs. */
-  short: "Shiv temples, a Durga shrine in the forest and Gajendra Moksha across the border, with a car and a local guide.",
-  lede: "Shiv temples where the rivers meet, a Durga shrine deep in the forest, Gajendra Moksha across the border, and the old shrines and stupas of Champaran. Each day is planned around darshan and the crowds, with a car and a local guide.",
-  notes: [
-    {
-      title: "When it gets busy",
-      text: "Shiv temples fill up in Shravan (July to August). Nar Devi and Madanpur are busiest in both Navratris, and Triveni's big fair falls in Magh (January to February). We plan around the crowds, or into them if that's why you're coming.",
-    },
-    {
-      title: "Forest temples",
-      text: "Jatashankar and Nar Devi are inside the tiger reserve, so we visit in daylight only. The reserve charges a vehicle fee at the gate, which we pay.",
-    },
-    {
-      title: "Crossing to Triveni",
-      text: "Gajendra Moksha and Valmiki Ashram are in Nepal. Indian citizens need a passport or an original voter ID card; Aadhaar isn't accepted.",
-    },
-    {
-      title: "At the temples",
-      text: "Wear modest clothes that cover shoulders and knees. Shoes come off at every shrine, so slip-ons help. Ask before photographing inside.",
-    },
-  ],
-};
-
-/**
- * Prices set 14 Dec 2026: per person, 4 sharing a car, costed for car, driver, local guide and
- * the reserve's vehicle fee. TODO: confirm against your real costs.
- */
-const templeBasis = "per person, 4 sharing a car";
-export const templeTrips: Trip[] = [
-  {
-    id: "temple-morning",
-    name: "Valmiki Nagar temple morning",
-    length: "Half a day",
-    pitch: "The three temples locals visit most, in one unhurried morning: Kauleshwar where the Gandak meets the Panchnad, Jatashankar and the forest shrine of Nar Devi.",
-    days: [
-      {
-        title: "Morning",
-        items: [
-          "Early pickup in Valmiki Nagar",
-          "Gandak barrage at first light",
-          "Kauleshwar Mahadev at the river confluence",
-          "Jatashankar Shiv temple",
-          "Nar Devi temple in the forest",
-          "Back by late morning",
-        ],
-      },
-    ],
-    includes: ["Car with driver", "Local guide", "Reserve vehicle fee", "Tea and water"],
-    excludes: ["Offerings and puja", "Meals", "Personal expenses"],
-    pricePerPerson: 799,
-    priceBasis: templeBasis,
-  },
-  {
-    id: "temple-two-banks",
-    name: "Both banks of the Gandak",
-    length: "One day",
-    pitch: "Morning at the Indian temples, then across the barrage to Triveni for Gajendra Moksha Dham, where Vishnu is said to have saved the elephant, and a boat to Valmiki Ashram.",
-    days: [
-      {
-        title: "Morning",
-        items: ["Kauleshwar Mahadev at the confluence", "Jatashankar Shiv temple", "Nar Devi temple"],
-      },
-      {
-        title: "Afternoon",
-        items: [
-          "Cross the barrage to Triveni, Nepal",
-          "Gajendra Moksha Dham and the Triveni ghats",
-          "Boat across the river to Valmiki Ashram, if the crossing is open (otherwise more time at Triveni)",
-          "Back in Valmiki Nagar by evening",
-        ],
-      },
-    ],
-    includes: ["Car with driver", "Local guide on both sides", "Reserve vehicle fee", "Boat crossing", "Vegetarian lunch"],
-    excludes: ["Offerings and puja", "Any park fees on the Nepal side", "Personal expenses"],
-    pricePerPerson: 1999,
-    priceBasis: templeBasis,
-  },
-  {
-    id: "pilgrim",
-    name: "Pilgrim stay",
-    length: "2 days, 1 night",
-    pitch: "The local temples at an easy pace with a night in between: Jatashankar, Nar Devi and Kauleshwar, sunset at the Triveni viewpoint, and a simple, clean stay with vegetarian meals.",
-    days: [
-      { title: "Day 1", items: ["Pickup", "Jatashankar and Nar Devi temples", "Triveni viewpoint at sunset"] },
-      { title: "Day 2", items: ["Kauleshwar", "Valmiki Ashram guidance (Nepal side, carry ID)", "Drop"] },
-    ],
-    includes: ["Simple stay for 1 night", "Vegetarian meals", "E-rickshaw or car for the circuit"],
-    excludes: ["Temple offerings", "Travel to Valmiki Nagar", "Anything on the Nepal side"],
-    pricePerPerson: 2799,
-  },
-  {
-    id: "temple-champaran",
-    name: "Champaran temples and stupas",
-    length: "2 days, 1 night",
-    pitch: "South through Champaran: the forest goddess at Madanpur, Ashoka's pillar at Lauriya Nandangarh, Bettiah's Kali and Durga temples, then Areraj and the great stupa at Kesariya.",
-    days: [
-      {
-        title: "Day 1",
-        items: [
-          "Madanpur Devi Sthan, the Durga shrine in the Madanpur forest",
-          "Lauriya Nandangarh: Ashoka's pillar and the Nandangarh stupa",
-          "Kali Bagh and Durga Bagh temples, Bettiah",
-          "Night in Bettiah",
-        ],
-      },
-      {
-        title: "Day 2",
-        items: ["Someshwar Nath Mahadev, Areraj", "Kesariya Stupa", "Drive back to Valmiki Nagar (a long day), or drop at Bettiah or Motihari station"],
-      },
-    ],
-    includes: ["Car with driver for both days", "1 night in a clean Bettiah hotel, twin share, with breakfast", "Local guide", "Vegetarian lunch both days"],
-    excludes: ["Offerings and puja", "Dinner", "Personal expenses"],
-    pricePerPerson: 6999,
-    priceBasis: templeBasis,
-  },
-  {
-    id: "temple-gorakhpur",
-    name: "Gorakhpur to Valmiki Nagar by the temples",
-    length: "One day, on your way in",
-    pitch: "Arriving in Gorakhpur? Make the drive part of the trip: darshan at Gorakhnath temple, the Mahaparinirvana temple at Kushinagar, and Valmiki Nagar by evening.",
-    days: [
-      {
-        title: "The day",
-        items: [
-          "Pickup at Gorakhpur airport or station",
-          "Gorakhnath temple",
-          "Mahaparinirvana temple and stupa, Kushinagar",
-          "Vegetarian lunch on the way",
-          "Arrive in Valmiki Nagar by evening",
-        ],
-      },
-    ],
-    includes: ["Private car with driver, Gorakhpur to Valmiki Nagar", "Vegetarian lunch"],
-    excludes: ["Offerings and puja", "Stay", "Personal expenses"],
-    pricePerPerson: 1999,
-    priceBasis: templeBasis,
-  },
-  {
-    id: "temple-navratri",
-    name: "Chaitra Navratri: Nar Devi and Someshwar",
-    length: "2 days, 1 night",
-    dates: "Chaitra Navratri, March to April",
-    pitch: "For the spring Navratri: darshan at Nar Devi in the forest, then the climb to the Kalika temple on Someshwar, Bihar's highest point, with a local guide.",
-    days: [
-      { title: "Day 1", items: ["Nar Devi temple darshan", "Kauleshwar and Jatashankar", "Simple stay, vegetarian meals"] },
-      {
-        title: "Day 2",
-        items: [
-          "Drive to the Someshwar foothills",
-          "Climb to the Someshwar Kalika temple with a local guide (a steep walk; we confirm the route and forest permission before every group)",
-          "Drive back to Valmiki Nagar",
-        ],
-      },
-    ],
-    includes: ["Car with driver", "1 night simple stay, vegetarian meals", "Local guide for the climb"],
-    excludes: ["Offerings and puja", "Personal expenses"],
-    pricePerPerson: null,
-  },
-];
-
-/** The "Nepal by car" section. Valmiki Nagar is on the border, across the Gandak barrage from Tribeni. */
-export const nepal = {
-  title: "Nepal by car, from our doorstep.",
-  /** One line shown above the Nepal tours in the Trips tabs. */
-  short: "We drive you across in a private car with a driver and sort out the vehicle permit at the border.",
-  lede: "Valmiki Nagar sits on the border. We drive you across in a private car with a driver, sort out the vehicle permit and plan every stay: a day at Valmiki Ashram, or a week through Chitwan, Pokhara and Kathmandu.",
-  /**
-   * Checked 14 Dec 2026 (Embassy of India, Kathmandu; Nepal Rastra Bank notice, Jul 2026;
-   * Chitwan National Park tariff). TODO: re-check before each season.
-   */
-  notes: [
-    {
-      title: "ID",
-      text: "Indian citizens need a valid passport or an original voter ID card. Aadhaar, PAN and driving licences aren't accepted for adults. Ask us what children should carry.",
-    },
-    {
-      title: "The car",
-      text: "We arrange the Nepal customs permit for our car and handle the paperwork at the border. You just carry your ID.",
-    },
-    {
-      title: "Money",
-      text: "You can carry Indian notes of ₹500 and below, up to ₹25,000 per person. Old ₹500 and ₹1,000 notes aren't accepted.",
-    },
-    {
-      title: "Park fees",
-      text: "Chitwan National Park charges an entry fee per person per day, paid at the park. Children under 10 enter free.",
-    },
-  ],
-};
-
-/**
- * Nepal tours by car. Prices set on 14 Dec 2026 against Nepal-by-car packages sold from
- * Gorakhpur, Raxaul and Sunauli (budget ₹10,000–18,000 per person; 3-star 6–8 days
- * ₹25,000–45,000 per person), costed for a private car, fuel, tolls, the Nepal vehicle
- * permit (NPR 600 a day), twin rooms and the activities listed.
- * TODO: confirm with your real car and hotel costs, and confirm with Tribeni customs which
- * crossing issues multi-day permits for your vehicles.
- */
-const nepalBasis = "per person, 4 sharing a car and twin rooms";
-const nepalCar = "Private car with driver for the whole trip, with fuel, tolls and the Nepal vehicle permit";
-export const nepalTours: Trip[] = [
-  {
-    id: "nepal-ashram",
-    name: "Valmiki Ashram and Triveni",
-    length: "One day",
-    pitch: "Cross the barrage into Nepal for the Triveni temples where three rivers meet, then a short boat ride and a forest walk to the ashram where Valmiki is said to have written the Ramayana.",
+    pitch: "Across the Gandak barrage into Nepal for the old temples at Tribeni and the hanging bridge, with a car and a local guide.",
     days: [
       {
         title: "The day",
         items: [
           "Morning pickup in Valmiki Nagar",
-          "Drive across the Gandak barrage to Tribeni, Nepal",
+          "Cross the barrage to Tribeni, Nepal",
           "Triveni Dham and Gajendra Moksha temples",
-          "Boat across the river and forest walk to Valmiki Ashram",
-          "Lunch, and back in Valmiki Nagar by evening",
+          "Valmiki Ashram, if the river crossing is open",
+          "The hanging bridge",
+          "Back in Valmiki Nagar by evening",
         ],
       },
     ],
-    includes: [nepalCar, "Boat crossing", "Lunch", "A local guide"],
-    excludes: ["Temple offerings", "Any park fees on the Nepal side", "Personal expenses"],
-    pricePerPerson: 1499,
-    priceBasis: nepalBasis,
+    includes: ["Transport", "Guide", "Sightseeing"],
+    excludes: ["Meals", "Temple offerings", "Personal expenses"],
+    price: 1449,
   },
   {
-    id: "nepal-chitwan",
-    name: "Chitwan by car",
-    length: "3 days, 2 nights",
-    pitch: "The same forest as VTR, across the border: rhinos in the grasslands, a dawn canoe on the Rapti and a jeep safari, with two nights at a riverside resort.",
+    id: "students",
+    name: "Students' educational package",
+    length: "One day",
+    pitch: "For school and college groups: a guided educational trail on the forest, its wildlife and conservation, then a jungle safari, with meals. Students only; please carry your student ID.",
     days: [
-      { title: "Day 1", items: ["Drive from Valmiki Nagar to Sauraha, Chitwan", "Sunset on the Rapti riverbank", "Tharu cultural show"] },
-      { title: "Day 2", items: ["Dawn canoe on the Rapti", "Guided jungle walk", "Afternoon jeep safari"] },
-      { title: "Day 3", items: ["Tharu village or elephant breeding centre", "Drive back to Valmiki Nagar"] },
+      {
+        title: "The day",
+        items: ["Pickup", "Guided educational trail in the reserve", "Jungle safari", "Lunch", "Drop by evening"],
+      },
     ],
-    includes: [nepalCar, "2 nights at a Chitwan resort, all meals", "Canoe, jungle walk and jeep safari with a licensed guide", "Tharu cultural show"],
-    excludes: ["Chitwan park entry fees", "Personal expenses"],
-    pricePerPerson: 15999,
-    priceBasis: nepalBasis,
+    includes: ["Guided educational tour", "Jungle safari", "Meals"],
+    excludes: ["Stay", "Travel to Valmiki Nagar", "Personal expenses"],
+    price: 1669,
+  },
+];
+
+/**
+ * Shown under the packages, for the Nepal days. Checked 14 Dec 2026 (Embassy of India,
+ * Kathmandu; Nepal Rastra Bank notice, Jul 2026). TODO: re-check before each season.
+ */
+export const nepalNotes = [
+  {
+    title: "ID",
+    text: "Indian citizens need a valid passport or an original voter ID card. Aadhaar, PAN and driving licences aren't accepted for adults. Ask us what children should carry.",
   },
   {
-    id: "nepal-lumbini-chitwan",
-    name: "Lumbini and Chitwan",
-    length: "4 days, 3 nights",
-    pitch: "The Buddha's birthplace and its monasteries, then two nights in Chitwan for the river, the grasslands and a jeep safari.",
-    days: [
-      { title: "Day 1", items: ["Drive to Lumbini", "Maya Devi Temple and the sacred garden", "World Peace Pagoda at sunset"] },
-      { title: "Day 2", items: ["Monastic zone by e-rickshaw", "Drive to Chitwan", "Tharu cultural show"] },
-      { title: "Day 3", items: ["Dawn canoe on the Rapti", "Guided jungle walk", "Afternoon jeep safari"] },
-      { title: "Day 4", items: ["Drive back to Valmiki Nagar"] },
-    ],
-    includes: [
-      nepalCar,
-      "1 night in Lumbini with breakfast",
-      "2 nights at a Chitwan resort, all meals",
-      "Canoe, jungle walk and jeep safari with a licensed guide",
-    ],
-    excludes: ["Chitwan park entry fees", "Lunch and dinner in Lumbini", "Personal expenses"],
-    pricePerPerson: 21999,
-    priceBasis: nepalBasis,
+    title: "The car",
+    text: "We arrange the Nepal customs permit for our car and handle the paperwork at the border. You just carry your ID.",
   },
   {
-    id: "nepal-pokhara",
-    name: "Chitwan and Pokhara",
-    length: "5 days, 4 nights",
-    pitch: "Two nights in the jungle, then up into the hills for Phewa Lake and a sunrise over the Annapurna range from Sarangkot.",
-    days: [
-      { title: "Day 1", items: ["Drive to Chitwan", "Sunset on the Rapti", "Tharu cultural show"] },
-      { title: "Day 2", items: ["Dawn canoe", "Guided jungle walk", "Afternoon jeep safari"] },
-      { title: "Day 3", items: ["Drive to Pokhara", "Evening boat on Phewa Lake"] },
-      { title: "Day 4", items: ["Sunrise over the Annapurna range from Sarangkot", "Davis Falls and Gupteshwor Cave", "Evening at Lakeside"] },
-      { title: "Day 5", items: ["Drive back to Valmiki Nagar (a long day)"] },
-    ],
-    includes: [
-      nepalCar,
-      "2 nights at a Chitwan resort, all meals",
-      "2 nights at a lakeside hotel in Pokhara with breakfast",
-      "Canoe, jungle walk and jeep safari with a licensed guide",
-      "Phewa Lake boat",
-    ],
-    excludes: ["Chitwan park entry fees", "Lunch and dinner in Pokhara", "Paragliding and other extras", "Personal expenses"],
-    pricePerPerson: 29999,
-    priceBasis: nepalBasis,
-  },
-  {
-    id: "nepal-week",
-    name: "Nepal in a week",
-    length: "7 days, 6 nights",
-    pitch: "Chitwan, Pokhara and Kathmandu in one unhurried loop: the jungle, the lakes and mountains, then the temples and old squares of the valley.",
-    days: [
-      { title: "Day 1", items: ["Drive to Chitwan", "Tharu cultural show"] },
-      { title: "Day 2", items: ["Dawn canoe, jungle walk and jeep safari"] },
-      { title: "Day 3", items: ["Drive to Pokhara", "Evening boat on Phewa Lake"] },
-      { title: "Day 4", items: ["Sarangkot sunrise", "Davis Falls and Gupteshwor Cave"] },
-      { title: "Day 5", items: ["Drive to Kathmandu"] },
-      { title: "Day 6", items: ["Pashupatinath and Boudhanath", "Swayambhunath and Kathmandu Durbar Square"] },
-      { title: "Day 7", items: ["Drive back to Valmiki Nagar (a long day)"] },
-    ],
-    includes: [
-      nepalCar,
-      "2 nights at a Chitwan resort, all meals",
-      "2 nights in Pokhara and 2 in Kathmandu, 3-star or boutique, with breakfast",
-      "Canoe, jungle walk and jeep safari with a licensed guide",
-      "A local guide for the Kathmandu day",
-    ],
-    excludes: ["Chitwan park entry fees", "Temple and heritage-site entry fees", "Lunch and dinner outside Chitwan", "Personal expenses"],
-    pricePerPerson: 42999,
-    priceBasis: nepalBasis,
+    title: "Money",
+    text: "You can carry Indian notes of ₹500 and below, up to ₹25,000 per person. Old ₹500 and ₹1,000 notes aren't accepted.",
   },
 ];
 
@@ -1032,9 +726,9 @@ export const interests = [
   "Temples",
   "Birding and nature walks",
   "Valmiki Ashram (Nepal side)",
-  "New Year",
-  "Makar Sankranti fair",
-  "Nepal tour by car",
+  "Safari in all three zones",
+  "Nepal day trip",
+  "Student group",
 ];
 
 export const faqs = [
@@ -1064,7 +758,7 @@ export const faqs = [
   },
   {
     q: "Do your trips include a stay?",
-    a: "Overnight trips include a homestay with meals. Want a hotel instead, or a room on a day trip? Pick a room type under Stays and we add it to your quote.",
+    a: "Our two-day package includes a stay for one night with all meals. Want a different kind of room, or a room with a one-day package? Pick a room type under Stays and we add it to your quote.",
   },
   {
     q: "Is it safe for families and children?",

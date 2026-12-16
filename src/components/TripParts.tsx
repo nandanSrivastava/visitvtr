@@ -6,9 +6,9 @@ import { Icon } from "./Icon";
 import styles from "./Trips.module.css";
 
 export function Price({ trip }: { trip: Trip }) {
-  return trip.pricePerPerson !== null ? (
+  return trip.price !== null ? (
     <span>
-      <span className="figures">{inr(trip.pricePerPerson)}</span> {trip.priceBasis ?? "per person, including GST"}
+      <span className="figures">{inr(trip.price)}</span> {trip.priceBasis ?? "per person, including GST"}
     </span>
   ) : (
     <span className="price-request">Price on request</span>
@@ -33,11 +33,11 @@ export function Itinerary({ trip }: { trip: Trip }) {
 }
 
 /**
- * Ties trips to Stays: overnight trips come with a homestay that can be swapped for a room type,
- * and trips without a stay can add one.
+ * Ties packages to Stays: a package with a stay can swap it for any room type,
+ * and packages without a stay can add one.
  */
 function stayNote(trip: Trip): string | null {
-  if (trip.includes.some((x) => /^Homestay/.test(x))) return "Prefer a hotel? Swap the homestay for any of our room types.";
+  if (trip.includes.some((x) => /^(Home)?stay for/i.test(x))) return "Want a different kind of room? Swap it for any of our room types.";
   if (trip.excludes.some((x) => /^Stay\b/.test(x))) return "Staying the night? Add a room from our room types.";
   return null;
 }
@@ -94,7 +94,7 @@ export function QuoteLink({ trip, dark = false }: { trip: Trip; dark?: boolean }
   );
 }
 
-/** Collapsible list of trips. Deep links such as /#trip-pilgrim open that trip. */
+/** Collapsible list of packages. Deep links such as /#trip-vtr-two-day open that package. */
 export function TripAccordion({ trips }: { trips: Trip[] }) {
   const [open, setOpen] = useState<string | null>(null);
 
@@ -138,10 +138,10 @@ export function TripAccordion({ trips }: { trips: Trip[] }) {
                 <span className={styles.triggerMeta}>
                   <span className={styles.length}>{trip.length}</span>
                   {trip.dates ? `, ${trip.dates.charAt(0).toLowerCase()}${trip.dates.slice(1)}` : ""}
-                  {trip.pricePerPerson !== null ? (
+                  {trip.price !== null ? (
                     <span className={styles.triggerPrice}>
-                      <span className="figures">{inr(trip.pricePerPerson)}</span>
-                      <span className={styles.perPerson}> per person</span>
+                      <span className="figures">{inr(trip.price)}</span>
+                      <span className={styles.perPerson}> {trip.priceShort ?? "per person"}</span>
                     </span>
                   ) : null}
                 </span>

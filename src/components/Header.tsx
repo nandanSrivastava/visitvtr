@@ -6,7 +6,7 @@ import styles from "./Header.module.css";
 
 export const navItems = [
   { href: "#experiences", label: "Experiences" },
-  { href: "#trips", label: "Trips" },
+  { href: "#trips", label: "Packages" },
   { href: "#stays", label: "Stays" },
   { href: "#safari", label: "Safari" },
   { href: "#reach", label: "Getting here" },

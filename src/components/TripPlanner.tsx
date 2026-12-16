@@ -9,7 +9,7 @@ type Errors = Partial<Record<"arrival" | "departure" | "adults", string>>;
 type Sent = { ref: string; url: string; message: string };
 
 /** Where they'd like to sleep, matching the room types in Stays. */
-const stayOptions = ["Homestay (as in our trips)", ...roomCategories.map((c) => c.name), "No room needed", "Not sure yet"];
+const stayOptions = ["Homestay", ...roomCategories.map((c) => c.name), "No room needed", "Not sure yet"];
 
 const nextSteps = [
   "WhatsApp opens with your trip details filled in. Tap send.",
