@@ -61,11 +61,6 @@ export const site = {
   // TODO: your Instagram profile URL. The footer link stays hidden until it's set.
   instagram: "",
   supportHours: "7am to 10pm, every day",
-  grievance: {
-    // Required by consumer law (PRD section 11). Name and mobile set by the owner on 14 Dec 2026.
-    name: "Nitesh Kumar",
-    phones: [{ display: "+91 77649 41021", dial: "+917764941021" }],
-  },
   disclaimer:
     "Visit VTR is an independent local travel service. We are not part of the Forest Department, Government of Bihar or the Valmiki Tiger Reserve administration. We book safari permits for our guests on the official VTR website, in each guest's name.",
 };

@@ -54,7 +54,6 @@
 
 .cols {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6);
 }
 
@@ -65,15 +64,6 @@
   font-size: 1rem;
   letter-spacing: 0;
   color: var(--mist-50);
-}
-
-.cols p + p {
-  margin-top: 4px;
-}
-
-.small {
-  margin-top: var(--space-3) !important;
-  font-size: 0.875rem;
 }
 
 .links {
@@ -111,8 +101,7 @@
 }
 
 @media (max-width: 860px) {
-  .top,
-  .cols {
+  .top {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
   }

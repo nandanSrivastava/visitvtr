@@ -43,18 +43,6 @@ export function Footer() {
 
           <div className={styles.cols}>
             <div>
-              <h2 className={styles.colTitle}>Grievance officer</h2>
-              <p>{site.grievance.name}</p>
-              {site.grievance.phones.map((p) => (
-                <p key={p.dial}>
-                  <a className="link" href={`tel:${p.dial}`}>
-                    {p.display}
-                  </a>
-                </p>
-              ))}
-              <p className={styles.small}>We acknowledge every complaint within 48 hours.</p>
-            </div>
-            <div>
               <h2 className={styles.colTitle}>Policies</h2>
               <ul role="list" className={styles.links}>
                 <li>

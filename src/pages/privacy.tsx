@@ -38,11 +38,11 @@ export default function Privacy() {
       <p>We delete copies of ID documents after your trip. Booking records are kept only as long as tax and accounting rules require.</p>
       <h2>Your choices</h2>
       <p>
-        You can ask us to see, correct or delete your information at any time. Call our grievance officer,{" "}
-        {site.grievance.name}, on{" "}
-        {site.grievance.phones.map((p, i) => (
+        You can ask us to see, correct or delete your information at any time. Message us on WhatsApp or call us
+        on{" "}
+        {site.phones.map((p, i) => (
           <span key={p.dial}>
-            {i > 0 ? " or " : ""}
+            {i === 0 ? "" : i === site.phones.length - 1 ? " or " : ", "}
             <a href={`tel:${p.dial}`}>{p.display}</a>
           </span>
         ))}.

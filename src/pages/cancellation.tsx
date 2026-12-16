@@ -35,10 +35,10 @@ export default function Cancellation() {
       <p>We refund to the account you paid from, by UPI or bank transfer.</p>
       <h2>Questions</h2>
       <p>
-        Message us on WhatsApp or call our grievance officer, {site.grievance.name}, on{" "}
-        {site.grievance.phones.map((p, i) => (
+        Message us on WhatsApp or call us on{" "}
+        {site.phones.map((p, i) => (
           <span key={p.dial}>
-            {i > 0 ? " or " : ""}
+            {i === 0 ? "" : i === site.phones.length - 1 ? " or " : ", "}
             <a href={`tel:${p.dial}`}>{p.display}</a>
           </span>
         ))}.
